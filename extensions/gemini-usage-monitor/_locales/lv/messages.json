@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Sekojiet līdzi Gemini AI lietojumam un limitiem reāllaikā. Rāda 5 stundu un 7 dienu kvotu ar progresa joslām un atskaiti atpakaļ līdz atiestatīšanai."
+  },
+  "actionTitle": {
+    "message": "Atvērt Gemini"
+  }
+}

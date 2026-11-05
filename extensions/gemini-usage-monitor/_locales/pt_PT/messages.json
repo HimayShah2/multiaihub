@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Acompanhe a utilização e os limites do Gemini AI em tempo real. Apresenta a quota de 5 horas e 7 dias com barras de progresso e contagem decrescente de reposição."
+  },
+  "actionTitle": {
+    "message": "Abrir Gemini"
+  }
+}

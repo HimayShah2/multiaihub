@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Seuraa Gemini AI:n käyttöä ja rajoja reaaliajassa. Näyttää 5 tunnin ja 7 päivän kiintiön edistymispalkeilla ja lähtölaskennalla nollaukseen."
+  },
+  "actionTitle": {
+    "message": "Avaa Gemini"
+  }
+}

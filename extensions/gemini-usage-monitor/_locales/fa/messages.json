@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "مصرف و محدودیت‌های Gemini AI را به‌صورت لحظه‌ای دنبال کنید. نمایش سهمیه ۵ ساعته و ۷ روزه با نوار پیشرفت و شمارش معکوس بازنشانی."
+  },
+  "actionTitle": {
+    "message": "باز کردن Gemini"
+  }
+}

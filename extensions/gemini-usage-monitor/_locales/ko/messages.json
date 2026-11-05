@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Gemini AI 사용량과 한도를 실시간으로 추적. 진행 표시줄과 리셋 카운트다운으로 5시간/7일 사용 현황을 표시합니다."
+  },
+  "actionTitle": {
+    "message": "Gemini 열기"
+  }
+}

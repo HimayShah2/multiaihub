@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Spor Gemini AI's forbrug og grænser i realtid. Viser 5-timers og 7-dages kvote med statuslinjer og nedtælling til nulstilling."
+  },
+  "actionTitle": {
+    "message": "Åbn Gemini"
+  }
+}

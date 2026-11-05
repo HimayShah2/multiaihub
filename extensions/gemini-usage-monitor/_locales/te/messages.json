@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Gemini AI వినియోగం మరియు పరిమితులను రియల్-టైమ్‌లో ట్రాక్ చేయండి. 5 గంటలు మరియు 7 రోజుల కోటాను ప్రోగ్రెస్ బార్‌లు మరియు రీసెట్ కౌంట్‌డౌన్‌తో చూపుతుంది."
+  },
+  "actionTitle": {
+    "message": "Gemini తెరవండి"
+  }
+}

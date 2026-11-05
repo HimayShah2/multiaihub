@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "即時追蹤 Gemini AI 的用量與額度限制。以進度條和重設倒數顯示 5 小時與 7 天的配額使用狀況。"
+  },
+  "actionTitle": {
+    "message": "開啟 Gemini"
+  }
+}

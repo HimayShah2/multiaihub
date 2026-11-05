@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Volg het gebruik en de limieten van Gemini AI in realtime. Toont 5-uurs en 7-daags quotum met voortgangsbalken en reset-afteltimer."
+  },
+  "actionTitle": {
+    "message": "Gemini openen"
+  }
+}

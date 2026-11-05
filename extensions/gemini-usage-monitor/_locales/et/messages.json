@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Jälgi Gemini AI kasutust ja limiite reaalajas. Kuvab 5-tunnise ja 7-päevase kvoodi koos edenemisribadega ja pöördloendusega lähtestamiseni."
+  },
+  "actionTitle": {
+    "message": "Ava Gemini"
+  }
+}

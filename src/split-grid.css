@@ -1,0 +1,600 @@
+/* =============================================================================
+   MultiAI Hub — Advanced Split Grid & Synchronized Scrolling Styles
+   ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+   1. Grid Containers for #webview-host
+   ----------------------------------------------------------------------------- */
+
+#webview-host.split-mode {
+  display: grid !important;
+  position: relative;
+  overflow: hidden;
+  gap: 2px;
+  background: var(--border, #2a2c36);
+  transition: gap 0.15s ease;
+}
+
+/* Dual Split (50 / 50 default two-column layout) */
+#webview-host.split-grid-dual {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1fr;
+}
+
+/* Trio Split (33 / 33 / 33 three-column layout) */
+#webview-host.split-grid-trio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: 1fr;
+}
+
+/* Quad Grid (2 x 2 four-pane comparison grid) */
+#webview-host.split-grid-quad {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+/* While resizing grid dividers, disable pointer-events on webviews to prevent mouse capture */
+#webview-host.split-resizing webview {
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+#webview-host.split-mode webview {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: none !important;
+  background: var(--bg, #15161b);
+}
+
+#webview-host.split-mode webview.split-active {
+  display: flex !important;
+}
+
+/* -----------------------------------------------------------------------------
+   2. Responsive Grid Adjustments
+   ----------------------------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  #webview-host.split-grid-trio {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  #webview-host.split-grid-dual,
+  #webview-host.split-grid-trio,
+  #webview-host.split-grid-quad {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto !important;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   3. Split Grid Overlay Layer (Pills & Dividers)
+   ----------------------------------------------------------------------------- */
+
+.split-grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  display: grid;
+  gap: 2px;
+}
+
+.split-grid-overlay.split-grid-dual {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1fr;
+}
+
+.split-grid-overlay.split-grid-trio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: 1fr;
+}
+
+.split-grid-overlay.split-grid-quad {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+/* Pane Slot Container */
+.split-pane-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  padding: 8px 12px;
+  overflow: visible;
+}
+
+/* -----------------------------------------------------------------------------
+   4. Floating Pane Header Pill & Dropdown
+   ----------------------------------------------------------------------------- */
+
+.split-pane-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  height: 28px;
+  border-radius: 14px;
+  background: rgba(27, 29, 36, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text, #e8e8ed);
+  font-size: 11.5px;
+  font-weight: 500;
+  font-family: var(--sans, sans-serif);
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  max-width: 92%;
+  box-sizing: border-box;
+}
+
+.split-pane-pill:hover {
+  background: rgba(33, 35, 44, 0.96);
+  border-color: var(--accent, #6e6bff);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--accent-dim, rgba(110, 107, 255, 0.2));
+  transform: translateY(-1px);
+}
+
+.split-pane-pill.active {
+  background: var(--panel-raised, #21232c);
+  border-color: var(--accent, #6e6bff);
+  box-shadow: 0 0 0 2px var(--accent-dim, rgba(110, 107, 255, 0.35));
+}
+
+.split-pane-dot {
+  width: 7.5px;
+  height: 7.5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.split-pane-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted, #8a8d98);
+  flex-shrink: 0;
+}
+
+.split-pane-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+.split-pane-arrow {
+  font-size: 10px;
+  color: var(--text-muted, #8a8d98);
+  transition: transform 0.18s ease;
+  flex-shrink: 0;
+}
+
+.split-pane-pill.active .split-pane-arrow {
+  transform: rotate(180deg);
+}
+
+/* Pane Model Selector Dropdown Menu */
+.split-pane-dropdown {
+  position: absolute;
+  top: 42px;
+  pointer-events: auto;
+  z-index: 50;
+  width: 250px;
+  max-height: 320px;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel, #1b1d24);
+  border: 1px solid var(--border, #2a2c36);
+  border-radius: var(--radius, 8px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  animation: splitMenuFadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.split-pane-dropdown.hidden {
+  display: none !important;
+}
+
+@keyframes splitMenuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.split-pane-dropdown-header {
+  padding: 9px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted, #8a8d98);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  border-bottom: 1px solid var(--border, #2a2c36);
+  background: rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.split-pane-dropdown-list {
+  padding: 5px;
+  overflow-y: auto;
+  max-height: 260px;
+}
+
+.split-pane-dropdown-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.split-pane-dropdown-list::-webkit-scrollbar-thumb {
+  background: var(--border, #2a2c36);
+  border-radius: 3px;
+}
+
+.split-pane-model-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text, #e8e8ed);
+  cursor: pointer;
+  transition: all 0.12s ease;
+  user-select: none;
+}
+
+.split-pane-model-item:hover {
+  background: var(--panel-raised, #21232c);
+  color: #ffffff;
+}
+
+.split-pane-model-item.selected {
+  background: rgba(110, 107, 255, 0.16);
+  color: var(--accent, #6e6bff);
+  font-weight: 600;
+}
+
+.split-pane-model-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.split-pane-model-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+}
+
+.split-pane-model-service {
+  font-size: 10px;
+  color: var(--text-muted, #8a8d98);
+}
+
+.split-pane-model-check {
+  font-size: 11px;
+  color: var(--accent, #6e6bff);
+  font-weight: bold;
+}
+
+.split-pane-model-badge {
+  font-size: 9px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted, #8a8d98);
+}
+
+/* -----------------------------------------------------------------------------
+   5. Crisp Interactive Grid Dividers with Subtle Hover Resize Cues
+   ----------------------------------------------------------------------------- */
+
+/* Vertical divider between columns */
+.split-divider-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  margin-left: -5px;
+  cursor: col-resize;
+  pointer-events: auto;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.split-divider-v::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  transition: all 0.18s ease;
+}
+
+.split-divider-v:hover::before,
+.split-divider-v.dragging::before {
+  background: var(--accent, #6e6bff);
+  width: 3px;
+  box-shadow: 0 0 10px rgba(110, 107, 255, 0.7);
+}
+
+/* Subtle grip cue on divider */
+.split-divider-grip {
+  position: relative;
+  z-index: 2;
+  width: 4px;
+  height: 32px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.split-divider-v:hover .split-divider-grip,
+.split-divider-v.dragging .split-divider-grip {
+  background: #ffffff;
+  height: 44px;
+  box-shadow: 0 0 8px rgba(110, 107, 255, 0.85);
+}
+
+/* Horizontal divider between rows (for Quad grid) */
+.split-divider-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  margin-top: -5px;
+  cursor: row-resize;
+  pointer-events: auto;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.split-divider-h::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  transition: all 0.18s ease;
+}
+
+.split-divider-h:hover::before,
+.split-divider-h.dragging::before {
+  background: var(--accent, #6e6bff);
+  height: 3px;
+  box-shadow: 0 0 10px rgba(110, 107, 255, 0.7);
+}
+
+.split-divider-h .split-divider-grip {
+  width: 32px;
+  height: 4px;
+}
+
+.split-divider-h:hover .split-divider-grip,
+.split-divider-h.dragging .split-divider-grip {
+  background: #ffffff;
+  width: 44px;
+  box-shadow: 0 0 8px rgba(110, 107, 255, 0.85);
+}
+
+/* Center intersection handle for Quad grid */
+.split-divider-center {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: rgba(27, 29, 36, 0.9);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  cursor: move;
+  pointer-events: auto;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s ease;
+}
+
+.split-divider-center::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transition: all 0.18s ease;
+}
+
+.split-divider-center:hover,
+.split-divider-center.dragging {
+  background: var(--panel-raised, #21232c);
+  border-color: var(--accent, #6e6bff);
+  transform: scale(1.15);
+  box-shadow: 0 0 12px rgba(110, 107, 255, 0.8);
+}
+
+.split-divider-center:hover::after,
+.split-divider-center.dragging::after {
+  background: #ffffff;
+}
+
+/* -----------------------------------------------------------------------------
+   6. Ribbon Split Toolbar & Options Dropdown
+   ----------------------------------------------------------------------------- */
+
+.split-ribbon-group {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  gap: 2px;
+}
+
+/* Split dropdown trigger button (small arrow attached to ⊞ Split) */
+.ribbon-btn-split-arrow {
+  padding: 0 6px !important;
+  font-size: 9px !important;
+  color: var(--text-muted, #8a8d98) !important;
+  height: 28px !important;
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.ribbon-btn-split-main {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+/* Synchronized Scrolling Toggle Button */
+.ribbon-btn-sync-scroll {
+  background: var(--panel, #1b1d24) !important;
+  border: 1px solid var(--border, #2a2c36) !important;
+  color: var(--text-muted, #8a8d98) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  transition: all 0.18s ease !important;
+}
+
+.ribbon-btn-sync-scroll:hover {
+  border-color: var(--accent, #6e6bff) !important;
+  color: var(--text, #e8e8ed) !important;
+}
+
+.ribbon-btn-sync-scroll.active {
+  background: rgba(110, 107, 255, 0.18) !important;
+  border-color: var(--accent, #6e6bff) !important;
+  color: var(--accent, #6e6bff) !important;
+  box-shadow: 0 0 8px rgba(110, 107, 255, 0.3) !important;
+}
+
+.ribbon-btn-sync-scroll.hidden {
+  display: none !important;
+}
+
+/* Split Options Dropdown Menu */
+.split-options-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 1000;
+  width: 230px;
+  background: var(--panel, #1b1d24);
+  border: 1px solid var(--border, #2a2c36);
+  border-radius: var(--radius, 8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.split-options-dropdown.hidden {
+  display: none !important;
+}
+
+.split-options-heading {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted, #8a8d98);
+  padding: 6px 8px 3px 8px;
+}
+
+.split-options-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text, #e8e8ed);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.12s ease;
+  width: 100%;
+  text-align: left;
+}
+
+.split-options-item:hover {
+  background: var(--panel-raised, #21232c);
+  color: #ffffff;
+}
+
+.split-options-item.active {
+  background: rgba(110, 107, 255, 0.16);
+  color: var(--accent, #6e6bff);
+  font-weight: 600;
+}
+
+.split-options-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.split-options-icon {
+  font-size: 13px;
+  width: 16px;
+  text-align: center;
+  color: var(--text-muted, #8a8d98);
+}
+
+.split-options-item.active .split-options-icon {
+  color: var(--accent, #6e6bff);
+}
+
+.split-options-check {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--accent, #6e6bff);
+}
+
+.split-options-badge {
+  font-size: 9.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted, #8a8d98);
+}
+
+.split-options-item.active .split-options-badge {
+  background: var(--accent, #6e6bff);
+  color: #ffffff;
+}

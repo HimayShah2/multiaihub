@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Gemini AI ઉપયોગ અને મર્યાદાઓને રીઅલ-ટાઇમમાં ટ્રૅક કરો. 5 કલાક અને 7 દિવસનો કોટા પ્રોગ્રેસ બાર અને રીસેટ કાઉન્ટડાઉન સાથે દર્શાવે છે."
+  },
+  "actionTitle": {
+    "message": "Gemini ખોલો"
+  }
+}

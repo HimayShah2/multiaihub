@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Theo dõi mức sử dụng và giới hạn Gemini AI theo thời gian thực. Hiển thị hạn mức 5 giờ và 7 ngày kèm thanh tiến trình và đếm ngược đặt lại."
+  },
+  "actionTitle": {
+    "message": "Mở Gemini"
+  }
+}

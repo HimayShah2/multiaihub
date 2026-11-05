@@ -1,0 +1,60 @@
+{
+  "name": "multiai-hub",
+  "version": "1.0.0",
+  "description": "MultiAI Hub — High-performance desktop workspace for running multiple AI accounts side-by-side with isolated sessions, split views, prompt capsules, and AI pipeline orchestration.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-packager . \"MultiAI Hub\" --platform=win32 --arch=x64 --out=release-build --icon=assets/app-icon.ico --overwrite --prune=true"
+  },
+  "author": "Himay Shah",
+  "license": "MIT",
+  "build": {
+    "appId": "com.multiaihub.desktop",
+    "productName": "MultiAI Hub",
+    "copyright": "Copyright © 2026 Himay Shah",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "extensions/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/app-icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MultiAI Hub"
+    },
+    "portable": {
+      "artifactName": "MultiAI-Hub-${version}-portable.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "ws": "^8.22.0"
+  }
+}

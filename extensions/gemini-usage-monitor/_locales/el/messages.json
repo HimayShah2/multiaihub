@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Παρακολουθήστε τη χρήση και τα όρια Gemini AI σε πραγματικό χρόνο. Εμφανίζει το όριο 5 ωρών και 7 ημερών με μπάρες προόδου και αντίστροφη μέτρηση επαναφοράς."
+  },
+  "actionTitle": {
+    "message": "Άνοιγμα Gemini"
+  }
+}

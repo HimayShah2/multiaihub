@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Subaybayan ang paggamit at mga limit ng Gemini AI nang real-time. Nagpapakita ng 5-oras at 7-araw na quota kasama ang mga progress bar at countdown ng reset."
+  },
+  "actionTitle": {
+    "message": "Buksan ang Gemini"
+  }
+}

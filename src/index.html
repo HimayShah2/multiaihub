@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>MultiAI Hub</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="prompt-library.css" />
+<link rel="stylesheet" href="command-palette.css" />
+<link rel="stylesheet" href="media-snippet.css" />
+<link rel="stylesheet" href="session-health.css" />
+<link rel="stylesheet" href="diff-comparator.css" />
+<link rel="stylesheet" href="chat-search.css" />
+<link rel="stylesheet" href="theme-engine.css" />
+<link rel="stylesheet" href="ai-pipeline.css" />
+<link rel="stylesheet" href="split-grid.css" />
+<link rel="stylesheet" href="prompt-macros.css" />
+<link rel="stylesheet" href="context-visualizer.css" />
+<script src="theme-engine.js"></script>
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div id="brand">
+        <span id="brand-mark">◆</span>
+        <span id="brand-name">MultiAI Hub</span>
+      </div>
+
+      <div id="global-search-wrap">
+        <input id="global-search-input" type="text" placeholder="Search all accounts…" />
+        <div id="global-search-results" class="hidden"></div>
+      </div>
+
+      <select id="group-filter">
+        <option value="">All accounts</option>
+      </select>
+
+      <div id="session-list"></div>
+
+      <div id="sidebar-footer">
+        <div id="sidebar-health-indicator" class="sidebar-health-pill" title="Session Health Diagnostics (Click to view live status)">
+          <span class="health-pulse-dot status-healthy"></span>
+          <span class="health-pill-text">All sessions healthy</span>
+          <span class="health-pill-badge">🟢 Live</span>
+        </div>
+        <div id="sidebar-footer-row">
+          <button id="import-btn" title="Import accounts.json">⇩ Import</button>
+          <button id="export-btn" title="Export accounts.json">⇧ Export</button>
+        </div>
+        <button id="add-account-btn">+ Add account</button>
+      </div>
+    </aside>
+
+    <main id="stage">
+      <div id="stage-top" class="stage-top-ribbon">
+        <!-- Left Zone: Active Session & Compact Live Usage HUD -->
+        <div id="stage-left-info" class="ribbon-zone ribbon-zone-left">
+          <div class="active-session-chip">
+            <span id="active-service-dot" class="service-dot"></span>
+            <span id="active-label">No session selected</span>
+          </div>
+          <button id="token-monitor-badge" class="token-monitor-badge" title="Live AI Usage &amp; Rate Limits (Click for full breakdown)">
+            <span class="hud-indicator-dot"></span>
+            <span id="token-monitor-text">⚡ Usage: Ready</span>
+          </button>
+        </div>
+
+        <!-- Center Zone: Capsule & Instant Handoff Toolbar -->
+        <div id="stage-center-transfer" class="ribbon-zone ribbon-zone-center">
+          <button id="capsule-hub-btn" class="ribbon-btn" title="Open Capsule Hub Drawer"><span class="btn-icon">💊</span> <span class="ribbon-btn-text">Capsules</span> <span id="capsule-badge-count" class="badge">0</span></button>
+          <button id="prompt-library-btn" class="ribbon-btn" title="Open Prompt Library &amp; Quick Injection (Alt+P / Ctrl+Shift+P)"><span class="btn-icon">📚</span> <span class="ribbon-btn-text">Prompts</span></button>
+          <button id="chat-search-btn" class="ribbon-btn" title="Full-Text Chat Search &amp; Offline Archive (Ctrl+Shift+F)"><span class="btn-icon">🔍</span> <span class="ribbon-btn-text">Search</span></button>
+          <button id="media-snippet-btn" class="ribbon-btn" title="Open Code Snippet &amp; Bundler (Ctrl+Shift+V)"><span class="btn-icon">💻</span> <span class="ribbon-btn-text">Snippet</span></button>
+          <button id="quick-capture-btn" class="ribbon-btn" title="⚡ Instant 1-Click Capture: Save current thread context into a capsule"><span class="btn-icon">⚡</span> <span class="ribbon-btn-text">Capture</span></button>
+          <button id="ai-pipeline-btn" class="ribbon-btn" title="Multi-Model Chained AI Pipeline (Alt+O / Ctrl+Shift+O)"><span class="btn-icon">🔗</span> <span class="ribbon-btn-text">Pipelines</span></button>
+          
+          <div class="ribbon-handoff-wrap" title="Click to hand off context to selected tab, or use dropdown to switch destination">
+            <button id="quick-transfer-go-btn" class="ribbon-btn ribbon-btn-handoff">
+              <span class="btn-icon">⚡</span>
+              <span class="ribbon-btn-text">Handoff</span>
+              <span id="handoff-target-pill" class="handoff-target-pill">➔ Target</span>
+            </button>
+            <select id="quick-transfer-target-select" class="ribbon-handoff-select" title="Select target AI tab for handoff">
+              <!-- Dynamically populated -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Right Zone: Primary Tools & Clean Overflow Menu -->
+        <div id="stage-actions" class="ribbon-zone ribbon-zone-right">
+          <button id="zen-mode-btn" class="ribbon-btn" title="Toggle Zen / Focus Mode (F11)"><span class="zen-btn-indicator"></span><span class="btn-icon">⛶</span> <span class="ribbon-btn-text zen-btn-text">Zen</span></button>
+          <button id="split-view-btn" class="ribbon-btn" title="Toggle Split View"><span class="btn-icon">⊞</span> <span class="ribbon-btn-text">Split</span></button>
+          <button id="broadcast-toggle-btn" class="ribbon-btn" title="Broadcast message to all tabs"><span class="btn-icon">⇶</span> <span class="ribbon-btn-text">Broadcast</span></button>
+          <button id="diff-compare-btn" class="ribbon-btn ribbon-btn-compare" title="Compare Model Outputs (Visual Diff &amp; Consensus)"><span class="btn-icon">⚖</span> <span class="ribbon-btn-text">Compare</span></button>
+          <button id="google-bridge-ribbon-btn" class="ribbon-btn ribbon-btn-google-bridge" title="Authenticate with real Google Chrome to bypass embedded browser restrictions"><span class="btn-icon">⚡</span> <span class="ribbon-btn-text">Sign In with Chrome</span></button>
+          <button id="theme-settings-btn" class="ribbon-btn-icon" title="Themes &amp; Workspace Appearance">🎨</button>
+          <button id="reload-btn" class="ribbon-btn-icon" title="Reload active tab">⟳</button>
+          <button id="inspect-btn" class="ribbon-btn-icon" title="Open DevTools">🔍</button>
+
+          <!-- Overflow Actions Dropdown Menu -->
+          <div class="ribbon-dropdown-wrap">
+            <button id="more-actions-btn" class="ribbon-btn-icon" title="More session actions">•••</button>
+            <div id="more-actions-menu" class="ribbon-dropdown-menu hidden">
+              <button id="menu-zen-btn" class="menu-item"><span class="menu-icon">⛶</span> Zen Focus Mode (F11)</button>
+              <button id="menu-theme-btn" class="menu-item"><span class="menu-icon">🎨</span> Themes &amp; Appearance</button>
+              <div class="menu-divider"></div>
+              <button id="forward-context-btn" class="menu-item"><span class="menu-icon">⇥</span> Forward context</button>
+              <button id="export-chat-btn" class="menu-item"><span class="menu-icon">⬇</span> Export chat Markdown</button>
+              <div class="menu-divider"></div>
+              <button id="duplicate-btn" class="menu-item"><span class="menu-icon">⧉</span> Duplicate session</button>
+              <button id="rename-btn" class="menu-item"><span class="menu-icon">✎</span> Rename session</button>
+              <div class="menu-divider"></div>
+              <div class="menu-row-buttons">
+                <span class="menu-sublabel">Zoom</span>
+                <button id="zoom-out-btn" class="menu-btn-small" title="Zoom out">－</button>
+                <button id="zoom-in-btn" class="menu-btn-small" title="Zoom in">＋</button>
+              </div>
+              <button id="dark-btn" class="menu-item"><span class="menu-icon">◐</span> Force Dark Mode</button>
+              <button id="lock-btn" class="menu-item"><span class="menu-icon">🔒</span> PIN Lock</button>
+              <div class="menu-divider"></div>
+              <button id="chrome-login-btn" class="menu-item" style="color: #60a5fa; font-weight: 600;" title="Authenticate with real Google Chrome without embedded restrictions"><span class="menu-icon">⚡</span> Connect via Google Chrome</button>
+              <button id="import-cookie-btn" class="menu-item" title="Import cookies from extension or JSON"><span class="menu-icon">🍪</span> Import Cookies / Session</button>
+              <button id="clean-google-cache-btn" class="menu-item" title="Clear Google BotGuard tracking cookies"><span class="menu-icon">🧹</span> Clear Google Auth Cache</button>
+              <button id="session-health-menu-btn" class="menu-item" title="Open live health checks and snapshot backups"><span class="menu-icon">🩺</span> Session Health Diagnostics</button>
+              <div class="menu-divider"></div>
+              <button id="wipe-btn" class="menu-item danger"><span class="menu-icon">⎋</span> Sign out &amp; Clear</button>
+              <button id="remove-btn" class="menu-item danger"><span class="menu-icon">✕</span> Remove session</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="google-assist-bar" class="google-assist-bar hidden">
+        <div class="google-assist-content">
+          <span class="google-assist-icon">⚡</span>
+          <span class="google-assist-text"><strong>Google Sign-In Assistant:</strong> Google blocks sign-in inside embedded apps. Use <strong>⚡ Open Chrome &amp; Sign In</strong> to log in safely via real Chrome.</span>
+        </div>
+        <div class="google-assist-actions">
+          <button id="google-assist-launch-btn" class="google-assist-btn primary">⚡ Open Chrome &amp; Sign In</button>
+          <button id="google-assist-clear-btn" class="google-assist-btn secondary" title="Clear Google block cache and reload">🧹 Reset Cache</button>
+          <button id="google-assist-dismiss-btn" class="google-assist-btn dismiss" title="Dismiss (re-appears on next navigation)">✕</button>
+        </div>
+      </div>
+
+      <div id="broadcast-bar" class="hidden">
+        <input id="broadcast-input" type="text" placeholder="Type a message to send to multiple tabs at once…" />
+        <label id="broadcast-autosend-label"><input id="broadcast-autosend" type="checkbox" checked /> Auto-send</label>
+        <label id="broadcast-scope-label"><input id="broadcast-scope" type="checkbox" /> Split-view tabs only</label>
+        <button id="broadcast-send-btn">Send</button>
+        <button id="broadcast-compare-btn" title="Compare responses across split models" class="ribbon-btn ribbon-btn-compare" style="margin-left: 6px;">⚖ Compare</button>
+      </div>
+
+      <div id="stage-body">
+        <div id="webview-host"></div>
+
+        <!-- Capsule Hub Drawer (Side Panel) -->
+        <aside id="capsule-drawer" class="capsule-drawer hidden">
+          <div class="capsule-drawer-header">
+            <div class="capsule-drawer-title-group">
+              <span class="capsule-header-icon">💊</span>
+              <div>
+                <div class="capsule-header-title">Capsule Hub</div>
+                <div class="capsule-header-subtitle">Portable context &amp; prompt transfer</div>
+              </div>
+            </div>
+            <button id="close-capsule-drawer-btn" class="icon-btn" title="Close Capsule Hub">✕</button>
+          </div>
+
+          <div class="capsule-drawer-toolbar">
+            <button id="drawer-quick-capture-btn" class="capsule-btn-primary" title="⚡ Instant 1-Click Capture: Package current conversation into a capsule immediately">⚡ Capture Active</button>
+            <div class="drawer-capture-group">
+              <select id="drawer-capture-source-select" title="Capture from any tab">
+                <option value="active">Active Tab</option>
+              </select>
+              <button id="drawer-capture-btn" class="capsule-btn-secondary" title="Capture from selected tab">⇲</button>
+            </div>
+            <button id="drawer-prompt-lib-btn" class="capsule-btn-secondary" title="Open Prompt Library">📚 Prompts</button>
+            <button id="new-capsule-btn" class="capsule-btn-secondary" title="Craft a custom capsule from scratch">+ Custom</button>
+            <div class="capsule-toolbar-right">
+              <button id="import-capsules-btn" class="capsule-btn-icon" title="Import Capsules">⇩</button>
+              <button id="export-capsules-btn" class="capsule-btn-icon" title="Export Capsules">⇧</button>
+            </div>
+          </div>
+
+          <!-- Quick Drop-in / Transfer Bar -->
+          <div class="capsule-drawer-quick-transfer">
+            <span class="quick-transfer-label">Drop-in to:</span>
+            <select id="drawer-quick-target-select" title="Target chat model to transfer context into"></select>
+            <button id="drawer-quick-transfer-btn" class="quick-transfer-go-btn" title="Transfer latest capsule into selected tab">⚡ Drop-in</button>
+          </div>
+
+          <div class="capsule-search-wrap">
+            <input id="capsule-search-input" type="text" placeholder="Search capsules by title, goal, or tags…" />
+          </div>
+
+          <div id="capsule-tag-filters" class="capsule-tags-row">
+            <button class="capsule-tag-pill active" data-tag="all">All</button>
+          </div>
+
+          <div id="capsule-list" class="capsule-cards-list">
+            <!-- Dynamically populated -->
+          </div>
+        </aside>
+      </div>
+
+      <div id="empty-state" class="hidden">
+        <div class="empty-state-card">
+          <div class="empty-state-glyph">◆</div>
+          <h2 class="empty-state-heading">Welcome to MultiAI Hub</h2>
+          <p class="empty-state-body">Run Claude, Gemini, ChatGPT, DeepSeek and more — each with its own isolated session, cookies, and login state.</p>
+          <div class="empty-state-services">
+            <span class="empty-svc-dot"><span class="empty-svc-pip" style="background:#D97757"></span>Claude</span>
+            <span class="empty-svc-dot"><span class="empty-svc-pip" style="background:#4E8FF7"></span>Gemini</span>
+            <span class="empty-svc-dot"><span class="empty-svc-pip" style="background:#8FD9C4"></span>ChatGPT</span>
+            <span class="empty-svc-dot"><span class="empty-svc-pip" style="background:#3FBF8F"></span>DeepSeek</span>
+            <span class="empty-svc-dot"><span class="empty-svc-pip" style="background:#FF7B00"></span>Mistral</span>
+          </div>
+          <button class="empty-cta" id="empty-add-btn">+ Add your first account</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Dropdown outside-click backdrop -->
+  <div id="more-actions-backdrop" class="dropdown-backdrop hidden"></div>
+
+  <!-- Add / Duplicate account modal -->
+  <div id="modal-backdrop" class="hidden">
+    <div id="modal">
+      <h2 id="modal-title">Add account</h2>
+      <p id="modal-subtitle" class="modal-subtitle hidden"></p>
+
+      <label class="field-label">Service</label>
+      <select id="service-select"></select>
+
+      <label class="field-label" id="custom-url-label" style="display:none;">Custom URL</label>
+      <input id="custom-url-input" type="text" placeholder="https://..." style="display:none;" />
+
+      <label class="field-label">Label</label>
+      <input id="label-input" type="text" placeholder="e.g. Work account, Personal, Claude #2" />
+
+      <label class="field-label">Group <span class="field-hint">(optional)</span></label>
+      <input id="group-input" type="text" placeholder="e.g. Work, Personal, Research" />
+
+      <div class="modal-actions">
+        <button id="modal-cancel">Cancel</button>
+        <button id="modal-confirm">Add session</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic text-prompt modal (rename / PIN entry / PIN set) -->
+  <div id="text-prompt-backdrop" class="hidden">
+    <div id="text-prompt-modal">
+      <h2 id="text-prompt-title">Rename</h2>
+      <p id="text-prompt-message" class="modal-subtitle"></p>
+      <input id="text-prompt-input" type="text" />
+      <div class="modal-actions">
+        <button id="text-prompt-cancel">Cancel</button>
+        <button id="text-prompt-confirm">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forward-context target picker -->
+  <div id="forward-modal-backdrop" class="hidden">
+    <div id="forward-modal">
+      <h2>Forward context to…</h2>
+      <p class="modal-subtitle">Fills the target tab's message box with this conversation's recent text — not auto-sent, so you can review it first.</p>
+      <div id="forward-target-list"></div>
+      <div class="modal-actions">
+        <button id="forward-modal-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Capsule Hub Editor Modal (Create / Edit Capsule) -->
+  <div id="capsule-modal-backdrop" class="hidden">
+    <div id="capsule-modal">
+      <div class="capsule-modal-header">
+        <div>
+          <h2 id="capsule-modal-title">Create AI Context Capsule</h2>
+          <p class="modal-subtitle">Bundle goals, constraints, and background memory to inject across any AI conversation.</p>
+        </div>
+        <button id="capsule-modal-close-icon" class="icon-btn">✕</button>
+      </div>
+
+      <div class="capsule-modal-body">
+        <!-- Chat Context Source & Extraction Dropdowns -->
+        <div class="capsule-context-transfer-panel">
+          <div class="capsule-panel-header">
+            <span class="capsule-panel-icon">🔄</span>
+            <span class="capsule-panel-title">Chat Context Source &amp; Extraction</span>
+          </div>
+          <div class="capsule-form-row">
+            <div class="capsule-form-col">
+              <label class="field-label">Source Chat Session</label>
+              <select id="capsule-source-account-select">
+                <!-- Dynamically filled with all accounts -->
+              </select>
+            </div>
+            <div class="capsule-form-col">
+              <label class="field-label">Extraction Scope</label>
+              <select id="capsule-context-scope-select">
+                <option value="recent">Recent Turns (Last 6 messages)</option>
+                <option value="last-turn">Last Turn Only (Prompt + Response)</option>
+                <option value="user-goal">Latest User Goal Only</option>
+                <option value="full">Full Scraped Transcript (All turns)</option>
+              </select>
+            </div>
+          </div>
+          <div class="capsule-form-row" id="capsule-turns-row" style="margin-top: 4px;">
+            <div class="capsule-form-col" style="flex: 2;">
+              <label class="field-label">Specific Message Turn <span class="field-hint">(optional)</span></label>
+              <select id="capsule-message-turn-select">
+                <option value="all">Entire Extracted Context</option>
+              </select>
+            </div>
+            <div class="capsule-form-col" style="flex: 1; justify-content: flex-end;">
+              <button id="capsule-fetch-context-btn" class="capsule-btn-secondary" style="height: 33px; margin-top: auto;" title="Extract context from the selected chat tab">⟳ Pull from Tab</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="field-label" style="margin-top: 6px;">Capsule Title</label>
+        <input id="capsule-title-input" type="text" placeholder="e.g. Full-Stack Auth Migration, Unit Test Generator" />
+
+        <div class="capsule-form-row">
+          <div class="capsule-form-col">
+            <label class="field-label">Tags <span class="field-hint">(comma separated)</span></label>
+            <input id="capsule-tags-input" type="text" placeholder="e.g. coding, security, react" />
+          </div>
+          <div class="capsule-form-col">
+            <label class="field-label">Source Attribution <span class="field-hint">(optional)</span></label>
+            <input id="capsule-source-input" type="text" placeholder="e.g. Claude #1, Manual, Research Tab" />
+          </div>
+        </div>
+
+        <label class="field-label">🎯 Target Goal / Objective</label>
+        <textarea id="capsule-goal-input" rows="2" placeholder="What should the AI accomplish or focus on?"></textarea>
+
+        <label class="field-label">⚠️ Constraints &amp; Instructions <span class="field-hint">(optional)</span></label>
+        <textarea id="capsule-constraints-input" rows="2" placeholder="Rules, formatting standards, forbidden libraries, tone requirements…"></textarea>
+
+        <label class="field-label">📌 Background Context &amp; Memory</label>
+        <textarea id="capsule-context-input" rows="6" placeholder="Relevant code snippets, architectural notes, schemas, or conversation transcript…"></textarea>
+
+        <div class="capsule-stats-row">
+          <span id="capsule-modal-tokens">Estimated tokens: ~0</span>
+          <span id="capsule-modal-chars">0 characters</span>
+        </div>
+      </div>
+
+      <div class="modal-actions capsule-modal-actions">
+        <div class="capsule-modal-transfer-group">
+          <label class="field-label" style="margin: 0; font-size: 11px;">Transfer to:</label>
+          <select id="capsule-modal-target-select">
+            <!-- Options populated dynamically -->
+          </select>
+        </div>
+        <div class="modal-action-buttons">
+          <button id="capsule-modal-cancel">Cancel</button>
+          <button id="capsule-modal-save" class="btn-primary">Save Capsule</button>
+          <button id="capsule-modal-save-inject" class="btn-accent" title="Save capsule and immediately transfer it to the selected destination">⚡ Save &amp; Transfer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified AI Usage Monitor Details Modal -->
+  <div id="usage-monitor-modal-backdrop" class="modal-backdrop hidden">
+    <div id="usage-monitor-modal" class="usage-monitor-modal">
+      <div class="usage-modal-header">
+        <div class="usage-modal-title-group">
+          <span id="usage-modal-icon" class="usage-modal-icon">⚡</span>
+          <div>
+            <h2 id="usage-modal-title" class="usage-modal-title">AI Usage Monitor</h2>
+            <div id="usage-modal-subtitle" class="usage-modal-subtitle">Active Model &amp; Rate Limit Breakdown</div>
+          </div>
+        </div>
+        <div class="usage-modal-header-actions">
+          <button id="usage-modal-refresh-btn" class="icon-btn" title="Refresh metrics from provider">⟳</button>
+          <button id="usage-modal-close-btn" class="icon-btn" title="Close">✕</button>
+        </div>
+      </div>
+
+      <div id="usage-modal-body" class="usage-modal-body">
+        <!-- Dynamically rendered based on active service -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification for instant actions -->
+  <div id="capsule-toast" class="capsule-toast hidden"></div>
+
+  <script src="renderer.js"></script>
+  <script src="prompt-library.js"></script>
+  <script src="command-palette.js"></script>
+  <script src="media-snippet.js"></script>
+  <script src="session-health.js"></script>
+  <script src="chat-search.js"></script>
+  <script src="diff-comparator.js"></script>
+  <script src="ai-pipeline.js"></script>
+  <script src="prompt-macros.js"></script>
+  <script src="context-visualizer.js"></script>
+  <script src="split-grid.js"></script>
+</body>
+</html>

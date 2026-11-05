@@ -1,0 +1,780 @@
+/* ==========================================================================
+   MultiAI Hub — Code Snippet & Quick Drop-in Tool Stylesheet
+   Executive Dark Theme: #14151a, #181920, #21232c, border #2a2c36
+   Accent: #60a5fa (Cobalt), #34d399 (Emerald), #a78bfa (Indigo)
+   Z-Index: 10001 (Renders above webviews, ribbon & command palette)
+   ========================================================================== */
+
+/* ---------- Modal Backdrop ---------- */
+.media-snippet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 11, 16, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10001;
+  opacity: 1;
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 20px;
+}
+
+.media-snippet-backdrop.hidden {
+  display: none !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Main Modal Shell ---------- */
+.media-snippet-modal {
+  width: 94vw;
+  max-width: 1080px;
+  max-height: 90vh;
+  height: 860px;
+  background: #14151a;
+  border: 1px solid #2a2c36;
+  border-radius: 12px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  animation: snippetModalScaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #e8e8ed;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.media-snippet-modal.drag-over {
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35), 0 24px 64px rgba(0, 0, 0, 0.85);
+}
+
+@keyframes snippetModalScaleIn {
+  from {
+    transform: scale(0.97) translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ---------- Header ---------- */
+.snippet-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: #181920;
+  border-bottom: 1px solid #22242f;
+  flex-shrink: 0;
+}
+
+.snippet-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.snippet-modal-icon {
+  font-size: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: rgba(96, 165, 250, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  border-radius: 8px;
+}
+
+.snippet-modal-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f3f4f6;
+  letter-spacing: -0.01em;
+}
+
+.snippet-modal-subtitle {
+  font-size: 12px;
+  color: #8a8d98;
+  margin-top: 1px;
+}
+
+.snippet-modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.snippet-target-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #21232c;
+  border: 1px solid #2f3240;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.snippet-target-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #60a5fa;
+  box-shadow: 0 0 6px rgba(96, 165, 250, 0.6);
+}
+
+.snippet-icon-btn {
+  background: transparent;
+  border: none;
+  color: #8a8d98;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+  line-height: 1;
+}
+
+.snippet-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f2f6;
+}
+
+/* ---------- Task Intent Section ---------- */
+.snippet-intent-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  background: #16171e;
+  border-bottom: 1px solid #22242f;
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+
+.snippet-section-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.snippet-intent-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.snippet-intent-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 16px;
+  background: #1f212a;
+  border: 1px solid #2a2c38;
+  color: #cbd5e1;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.snippet-intent-pill:hover {
+  background: #282a36;
+  border-color: #3b3e4e;
+  color: #f8fafc;
+}
+
+.snippet-intent-pill.active {
+  background: rgba(96, 165, 250, 0.15);
+  border-color: rgba(96, 165, 250, 0.5);
+  color: #93c5fd;
+  box-shadow: 0 0 10px rgba(96, 165, 250, 0.15);
+}
+
+.snippet-intent-pill .pill-icon {
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* Custom Intent Input */
+.snippet-custom-intent-wrap {
+  padding: 6px 20px 8px 20px;
+  background: #16171e;
+  border-bottom: 1px solid #22242f;
+}
+
+.snippet-custom-intent-wrap input {
+  width: 100%;
+  background: #1b1d25;
+  border: 1px solid #2f3240;
+  border-radius: 6px;
+  padding: 6px 12px;
+  color: #f1f2f6;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.snippet-custom-intent-wrap input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2);
+}
+
+/* ---------- Multi-File Bundler Tabs ---------- */
+.snippet-bundler-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px 0 20px;
+  background: #14151a;
+  border-bottom: 1px solid #22242f;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.snippet-file-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  overflow-x: auto;
+  flex: 1;
+  padding-bottom: 0;
+}
+
+.snippet-file-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  background: #1b1d24;
+  border: 1px solid #282a36;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  color: #94a3b8;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.snippet-file-tab:hover {
+  background: #222530;
+  color: #e2e8f0;
+}
+
+.snippet-file-tab.active {
+  background: #252835;
+  color: #60a5fa;
+  font-weight: 500;
+  border-color: #3b3f52;
+  border-top: 2px solid #60a5fa;
+}
+
+.snippet-file-tab .tab-name {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.snippet-file-tab .tab-close-btn {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-left: 2px;
+  line-height: 1;
+}
+
+.snippet-file-tab .tab-close-btn:hover {
+  background: rgba(244, 63, 94, 0.2);
+  color: #f43f5e;
+}
+
+.snippet-btn-add-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #1c1e27;
+  border: 1px dashed #323647;
+  color: #94a3b8;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  cursor: pointer;
+  margin-bottom: 6px;
+  transition: all 0.15s ease;
+}
+
+.snippet-btn-add-file:hover {
+  background: #242735;
+  border-color: #60a5fa;
+  color: #93c5fd;
+}
+
+.snippet-badge {
+  background: #2a2d3c;
+  color: #cbd5e1;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 10px;
+}
+
+/* ---------- Active File Metadata Bar ---------- */
+.snippet-file-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px;
+  background: #171922;
+  border-bottom: 1px solid #22242f;
+  flex-shrink: 0;
+  gap: 16px;
+}
+
+.snippet-meta-col {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.snippet-meta-col label {
+  font-size: 11.5px;
+  color: #8a8d98;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.snippet-meta-path {
+  flex: 1;
+}
+
+.snippet-meta-path input {
+  width: 100%;
+  max-width: 320px;
+  background: #121319;
+  border: 1px solid #2a2c38;
+  border-radius: 5px;
+  padding: 4px 10px;
+  color: #e2e8f0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  outline: none;
+}
+
+.snippet-meta-path input:focus {
+  border-color: #60a5fa;
+}
+
+.snippet-meta-lang select {
+  background: #121319;
+  border: 1px solid #2a2c38;
+  border-radius: 5px;
+  padding: 4px 8px;
+  color: #e2e8f0;
+  font-size: 11.5px;
+  outline: none;
+  cursor: pointer;
+}
+
+.snippet-meta-lang select:focus {
+  border-color: #60a5fa;
+}
+
+.snippet-view-switch {
+  display: flex;
+  align-items: center;
+  background: #121319;
+  border: 1px solid #2a2c38;
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.snippet-tab-btn {
+  background: transparent;
+  border: none;
+  color: #8a8d98;
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.snippet-tab-btn.active {
+  background: #252835;
+  color: #f1f2f6;
+  font-weight: 500;
+}
+
+/* ---------- Workspace (Editor vs Preview) ---------- */
+.snippet-workspace {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #121318;
+}
+
+.snippet-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.snippet-pane.hidden {
+  display: none !important;
+}
+
+/* Editor Pane */
+.snippet-editor-pane {
+  padding: 0;
+}
+
+.snippet-textarea-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+}
+
+#snippet-code-textarea {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  background: #121318;
+  color: #e2e8f0;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 16px 20px;
+  font-family: 'IBM Plex Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  tab-size: 2;
+  white-space: pre;
+  overflow-y: auto;
+}
+
+#snippet-code-textarea::placeholder {
+  color: #525866;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+}
+
+/* Screenshot Card */
+.snippet-screenshot-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: #171a24;
+  border-top: 1px solid #242735;
+  flex-shrink: 0;
+}
+
+.snippet-screenshot-thumb-wrap {
+  width: 56px;
+  height: 40px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #2f3446;
+  background: #0f1015;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.snippet-screenshot-thumb-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+.snippet-screenshot-info {
+  flex: 1;
+}
+
+.snippet-screenshot-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: #e2e8f0;
+}
+
+.snippet-screenshot-meta {
+  font-size: 10.5px;
+  color: #8a8d98;
+  margin-top: 2px;
+}
+
+.snippet-screenshot-remove {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.snippet-screenshot-remove:hover {
+  background: rgba(244, 63, 94, 0.2);
+  color: #f43f5e;
+}
+
+/* Formatted Preview Pane */
+.snippet-preview-pane {
+  background: #101116;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+.snippet-preview-content pre {
+  margin: 0;
+  font-family: 'IBM Plex Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #e2e8f0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Syntax Highlighting Tokens in Preview */
+.hl-banner {
+  color: #f59e0b;
+  font-weight: 600;
+  background: rgba(245, 158, 11, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  margin: 4px 0;
+  border-left: 3px solid #f59e0b;
+}
+
+.hl-header {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.hl-title {
+  color: #a78bfa;
+  font-weight: 600;
+}
+
+.hl-fence {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.hl-keyword {
+  color: #c084fc;
+}
+
+.hl-literal {
+  color: #34d399;
+}
+
+/* ---------- Smart Options Bar ---------- */
+.snippet-options-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 20px;
+  background: #16171e;
+  border-top: 1px solid #22242f;
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+
+.snippet-option-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: #94a3b8;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.snippet-option-label:hover {
+  color: #f1f2f6;
+}
+
+.snippet-option-label input[type="checkbox"] {
+  accent-color: #60a5fa;
+  cursor: pointer;
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Modal Footer ---------- */
+.snippet-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: #181920;
+  border-top: 1px solid #22242f;
+  flex-shrink: 0;
+}
+
+.snippet-stats-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.snippet-stat-pill {
+  background: #222530;
+  border: 1px solid #2f3344;
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #60a5fa;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.snippet-stat-sub {
+  font-size: 11px;
+  color: #64748b;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.snippet-saver-badge {
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #34d399;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  animation: pulseSaver 2s infinite ease-in-out;
+}
+
+@keyframes pulseSaver {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 1; }
+}
+
+.snippet-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.snippet-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: #21232c;
+  border: 1px solid #2f3240;
+  border-radius: 6px;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.snippet-btn-secondary:hover {
+  background: #2a2d39;
+  border-color: #3f4356;
+}
+
+.snippet-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  background: #2563eb;
+  border: 1px solid #3b82f6;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.35);
+}
+
+.snippet-btn-primary:hover {
+  background: #1d4ed8;
+  border-color: #60a5fa;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.5);
+  transform: translateY(-1px);
+}
+
+.snippet-btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-bolt {
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* ---------- Global Toast Notification ---------- */
+.media-snippet-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-left: 4px solid #60a5fa;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  z-index: 10002;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.media-snippet-toast.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+}
+
+/* ---------- Responsive Adjustments ---------- */
+@media (max-width: 768px) {
+  .media-snippet-modal {
+    width: 98vw;
+    height: 94vh;
+  }
+  .snippet-file-meta-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .snippet-options-bar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "تتبّع استخدام وحدود Gemini AI في الوقت الفعلي. يعرض الحصة لمدة 5 ساعات و7 أيام مع أشرطة تقدّم وعدّ تنازلي لإعادة التعيين."
+  },
+  "actionTitle": {
+    "message": "فتح Gemini"
+  }
+}

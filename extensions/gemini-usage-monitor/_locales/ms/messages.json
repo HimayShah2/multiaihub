@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Pantau penggunaan dan had Gemini AI secara masa nyata. Memaparkan kuota 5 jam dan 7 hari dengan bar kemajuan dan kiraan undur tetapan semula."
+  },
+  "actionTitle": {
+    "message": "Buka Gemini"
+  }
+}

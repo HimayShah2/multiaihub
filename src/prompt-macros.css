@@ -1,0 +1,737 @@
+/* ==========================================================================
+   MultiAI Hub — Inline Slash-Command & Prompt Macro Engine Styles
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Floating Macro Bar Container
+   -------------------------------------------------------------------------- */
+
+#floating-macro-bar {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  background: rgba(20, 22, 28, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(110, 107, 255, 0.15);
+  z-index: 9999;
+  user-select: none;
+  max-width: 96vw;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.18s ease,
+              bottom 0.22s ease,
+              top 0.22s ease,
+              box-shadow 0.2s ease,
+              border-color 0.2s ease;
+}
+
+#floating-macro-bar:hover {
+  border-color: rgba(110, 107, 255, 0.35);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65), 0 0 16px rgba(110, 107, 255, 0.25);
+}
+
+/* Position variant: Top placement */
+#floating-macro-bar.pos-top {
+  bottom: auto;
+  top: 50px;
+}
+
+/* Hidden state with smooth slide transition */
+#floating-macro-bar.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(24px);
+}
+
+#floating-macro-bar.pos-top.hidden {
+  transform: translateX(-50%) translateY(-24px);
+}
+
+/* Collapsed mini-bar mode */
+#floating-macro-bar.collapsed {
+  padding: 4px 6px;
+  background: rgba(20, 22, 28, 0.92);
+  border-color: rgba(110, 107, 255, 0.25);
+}
+
+#floating-macro-bar.collapsed #macro-chips-wrap,
+#floating-macro-bar.collapsed .macro-bar-divider,
+#floating-macro-bar.collapsed #macro-bar-add-btn {
+  display: none !important;
+}
+
+#floating-macro-bar.collapsed #macro-bar-collapse-btn {
+  transform: rotate(180deg);
+}
+
+/* --------------------------------------------------------------------------
+   2. Macro Bar Trigger / Brand Button
+   -------------------------------------------------------------------------- */
+
+.macro-bar-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(110, 107, 255, 0.12);
+  border: 1px solid rgba(110, 107, 255, 0.25);
+  border-radius: 9999px;
+  padding: 4px 10px;
+  color: #c7d2fe;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.macro-bar-trigger-btn:hover {
+  background: rgba(110, 107, 255, 0.25);
+  border-color: rgba(110, 107, 255, 0.5);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.macro-slash-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background: #6e6bff;
+  color: #ffffff;
+  border-radius: 4px;
+  font-family: var(--mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.macro-bar-brand {
+  letter-spacing: -0.01em;
+}
+
+.macro-kbd-hint {
+  font-size: 9.5px;
+  font-family: var(--mono, monospace);
+  color: #94a3b8;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 1.5px 5px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-weight: 500;
+}
+
+.macro-bar-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 2px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Pill-Shaped Macro Chips
+   -------------------------------------------------------------------------- */
+
+#macro-chips-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  max-width: calc(96vw - 160px);
+  scrollbar-width: none;
+}
+
+#macro-chips-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.macro-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(30, 32, 40, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-family: var(--mono, monospace);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  outline: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.macro-chip .macro-icon {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.macro-chip .macro-name {
+  letter-spacing: -0.01em;
+}
+
+.macro-chip:hover {
+  background: rgba(110, 107, 255, 0.2);
+  border-color: rgba(110, 107, 255, 0.45);
+  color: #ffffff;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 12px rgba(110, 107, 255, 0.25);
+}
+
+.macro-chip:active {
+  transform: translateY(0) scale(0.96);
+  background: rgba(110, 107, 255, 0.32);
+}
+
+/* Custom macro chip variant */
+.macro-chip.macro-chip-custom {
+  border-color: rgba(96, 165, 250, 0.25);
+  background: rgba(30, 38, 54, 0.7);
+}
+
+.macro-chip.macro-chip-custom:hover {
+  border-color: rgba(96, 165, 250, 0.6);
+  box-shadow: 0 4px 12px rgba(96, 165, 250, 0.3);
+}
+
+/* Auxiliary icon buttons on bar */
+.macro-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.macro-chip-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f1f5f9;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   4. Autocomplete Dropdown Modal & Backdrop
+   -------------------------------------------------------------------------- */
+
+#macro-dropdown-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 11, 16, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 14vh;
+  z-index: 100000;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.16s ease, visibility 0.16s ease;
+}
+
+#macro-dropdown-backdrop.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#macro-dropdown-modal {
+  width: 580px;
+  max-width: 92vw;
+  max-height: 72vh;
+  display: flex;
+  flex-direction: column;
+  background: #14151a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(110, 107, 255, 0.25);
+  overflow: hidden;
+  transform: translateY(0) scale(1);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#macro-dropdown-backdrop.hidden #macro-dropdown-modal {
+  transform: translateY(-12px) scale(0.97);
+}
+
+/* Dropdown Search Header */
+.macro-dd-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  background: #181920;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.macro-dd-icon {
+  font-size: 15px;
+  color: #6e6bff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(110, 107, 255, 0.15);
+  font-weight: 700;
+  user-select: none;
+}
+
+.macro-dd-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f1f5f9;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 400;
+  padding: 0;
+  margin: 0;
+}
+
+.macro-dd-input::placeholder {
+  color: #64748b;
+}
+
+.macro-dd-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.macro-dd-shortcut-badge {
+  font-size: 10px;
+  font-family: var(--mono, monospace);
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2.5px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.macro-dd-close-btn {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.macro-dd-close-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+}
+
+/* Dropdown Results List */
+.macro-dd-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  max-height: 52vh;
+}
+
+.macro-dd-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.1s ease;
+  position: relative;
+}
+
+.macro-dd-item:hover,
+.macro-dd-item.selected {
+  background: rgba(110, 107, 255, 0.14);
+}
+
+.macro-dd-item.selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: #6e6bff;
+}
+
+.macro-dd-item-icon {
+  font-size: 16px;
+  line-height: 1;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  flex-shrink: 0;
+}
+
+.macro-dd-item-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.macro-dd-item-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.macro-dd-cmd {
+  font-family: var(--mono, monospace);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #60a5fa;
+  letter-spacing: -0.01em;
+}
+
+.macro-dd-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #f1f5f9;
+}
+
+.macro-dd-desc {
+  font-size: 11.5px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Number Shortcut Badge (1..9) */
+.macro-dd-item-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  font-family: var(--mono, monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.macro-dd-item.selected .macro-dd-item-badge,
+.macro-dd-item:hover .macro-dd-item-badge {
+  background: #6e6bff;
+  border-color: #818cf8;
+  color: #ffffff;
+}
+
+.macro-dd-custom-tag {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 1.5px 5px;
+  border-radius: 3px;
+  background: rgba(96, 165, 250, 0.15);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+/* Dropdown Footer */
+.macro-dd-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: #181920;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+.macro-dd-footer-hints {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.macro-dd-footer-hints span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.macro-dd-footer-btn {
+  background: rgba(110, 107, 255, 0.14);
+  border: 1px solid rgba(110, 107, 255, 0.3);
+  color: #c7d2fe;
+  font-size: 11.5px;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.macro-dd-footer-btn:hover {
+  background: rgba(110, 107, 255, 0.26);
+  color: #ffffff;
+}
+
+/* Empty state in dropdown */
+.macro-dd-empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Custom User Macro Editor Modal
+   -------------------------------------------------------------------------- */
+
+#macro-editor-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 9, 13, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100001;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.16s ease, visibility 0.16s ease;
+}
+
+#macro-editor-backdrop.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#macro-editor-modal {
+  width: 520px;
+  max-width: 92vw;
+  background: #171821;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.macro-ed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #1b1d26;
+}
+
+.macro-ed-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f1f5f9;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.macro-ed-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 68vh;
+  overflow-y: auto;
+}
+
+.macro-form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.macro-form-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.macro-field-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+.macro-field-hint {
+  font-size: 10.5px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.macro-input {
+  background: #111217;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #f1f5f9;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.macro-input:focus {
+  border-color: #6e6bff;
+}
+
+.macro-input-mono {
+  font-family: var(--mono, monospace);
+  font-size: 12.5px;
+}
+
+.macro-textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.macro-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #cbd5e1;
+  cursor: pointer;
+  user-select: none;
+  margin-top: 4px;
+}
+
+.macro-ed-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #1b1d26;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.macro-btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  font-size: 12.5px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.macro-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.macro-btn-primary {
+  background: #6e6bff;
+  border: 1px solid #818cf8;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.macro-btn-primary:hover {
+  background: #5b57f5;
+  box-shadow: 0 2px 8px rgba(110, 107, 255, 0.4);
+}
+
+.macro-btn-danger {
+  background: rgba(226, 96, 79, 0.15);
+  border: 1px solid rgba(226, 96, 79, 0.3);
+  color: #f87171;
+  font-size: 12.5px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: auto;
+  transition: all 0.15s ease;
+}
+
+.macro-btn-danger:hover {
+  background: rgba(226, 96, 79, 0.28);
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   6. Toast Notifications
+   -------------------------------------------------------------------------- */
+
+#macro-toast {
+  position: fixed;
+  bottom: 68px;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  background: rgba(20, 22, 28, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(110, 107, 255, 0.35);
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #f1f5f9;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 12px rgba(110, 107, 255, 0.25);
+  z-index: 100005;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#macro-toast.hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(12px);
+}

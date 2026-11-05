@@ -1,0 +1,378 @@
+/* ==========================================================================
+   MultiAI Hub — High-End Command Palette & Shortcut Engine Styles
+   ========================================================================== */
+
+#command-palette-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 11, 16, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 13vh;
+  z-index: 100000;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.16s ease, visibility 0.16s ease;
+}
+
+#command-palette-backdrop.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#command-palette-modal {
+  width: 620px;
+  max-width: 92vw;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  background: #14151a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(96, 165, 250, 0.2);
+  overflow: hidden;
+  transform: translateY(0) scale(1);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease;
+}
+
+#command-palette-backdrop.hidden #command-palette-modal {
+  transform: translateY(-12px) scale(0.97);
+}
+
+/* Palette Header & Input */
+.cp-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #181920;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cp-search-icon {
+  font-size: 16px;
+  color: #60a5fa;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.cp-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f1f5f9;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  padding: 0;
+  margin: 0;
+}
+
+.cp-input::placeholder {
+  color: #64748b;
+  font-weight: 400;
+}
+
+.cp-esc-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.12s ease;
+}
+
+.cp-esc-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+}
+
+/* Results Container */
+.cp-results {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px;
+  background: #14151a;
+  max-height: calc(70vh - 105px);
+  overscroll-behavior: contain;
+}
+
+.cp-results::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cp-results::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cp-results::-webkit-scrollbar-thumb {
+  background: #2e3242;
+  border-radius: 4px;
+}
+
+.cp-results::-webkit-scrollbar-thumb:hover {
+  background: #3e4359;
+}
+
+/* Section Header */
+.cp-section-header {
+  padding: 8px 10px 4px 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cp-section-badge {
+  font-size: 10px;
+  font-weight: 500;
+  color: #475569;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+/* Item Rows */
+.cp-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  margin-bottom: 2px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  user-select: none;
+  transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+}
+
+.cp-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cp-item.selected {
+  background: #1e2029;
+  border-color: rgba(96, 165, 250, 0.4);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4), inset 3px 0 0 #60a5fa;
+}
+
+.cp-item-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.cp-item-icon-symbol {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.cp-item.selected .cp-item-icon-symbol {
+  background: rgba(96, 165, 250, 0.15);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: #60a5fa;
+}
+
+.cp-item-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cp-item-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cp-item-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cp-item.selected .cp-item-title {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.cp-item-active-badge {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  padding: 1px 5px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cp-item-split-badge {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #a78bfa;
+  background: rgba(167, 139, 250, 0.14);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  padding: 1px 5px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cp-item-desc {
+  font-size: 11.5px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cp-item.selected .cp-item-desc {
+  color: #94a3b8;
+}
+
+.cp-item-shortcut {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cp-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  padding: 2px 5px;
+  font-size: 10.5px;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  user-select: none;
+}
+
+.cp-item.selected .cp-kbd {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.cp-match {
+  color: #60a5fa;
+  background: rgba(96, 165, 250, 0.2);
+  border-radius: 2px;
+  padding: 0 1px;
+  font-weight: 600;
+}
+
+/* Empty State */
+.cp-empty {
+  padding: 38px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+.cp-empty-icon {
+  font-size: 26px;
+  margin-bottom: 8px;
+  opacity: 0.7;
+}
+
+.cp-empty-text {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.cp-empty-subtext {
+  font-size: 11px;
+  color: #475569;
+}
+
+/* Footer */
+.cp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 16px;
+  background: #181920;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  color: #64748b;
+  user-select: none;
+}
+
+.cp-footer-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cp-footer-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cp-footer-item .cp-kbd {
+  font-size: 10px;
+  padding: 1px 4px;
+}
+
+.cp-footer-meta {
+  color: #475569;
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+}

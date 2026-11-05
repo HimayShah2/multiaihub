@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "የGemini AI አጠቃቀምን እና ገደቦችን በእውነተኛ ጊዜ ይከታተሉ። የ5 ሰዓት እና የ7 ቀን ኮታን ከእድገት መስመሮች እና ዳግም ማስጀመር ቆጠራ ጋር ያሳያል።"
+  },
+  "actionTitle": {
+    "message": "Gemini ይክፈቱ"
+  }
+}

@@ -1,0 +1,1192 @@
+/* ==========================================================================
+   MultiAI Hub — Multi-Model Chaining & AI Pipeline Engine Styles
+   ========================================================================== */
+
+/* Modal Backdrop */
+#ai-pipeline-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 9, 14, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100000;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.2s ease;
+  padding: 20px;
+}
+
+#ai-pipeline-backdrop.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Modal Window */
+#ai-pipeline-modal {
+  width: 920px;
+  max-width: 96vw;
+  height: 86vh;
+  max-height: 880px;
+  display: flex;
+  flex-direction: column;
+  background: #14151b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(110, 107, 255, 0.2);
+  overflow: hidden;
+  transform: translateY(0) scale(1);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+#ai-pipeline-backdrop.hidden #ai-pipeline-modal {
+  transform: translateY(-16px) scale(0.97);
+}
+
+/* Header */
+.pipe-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: #181922;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.pipe-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pipe-header-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, rgba(110, 107, 255, 0.3) 0%, rgba(96, 165, 250, 0.2) 100%);
+  border: 1px solid rgba(110, 107, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #a5b4fc;
+  box-shadow: 0 0 16px rgba(110, 107, 255, 0.25);
+}
+
+.pipe-header-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #f1f5f9;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pipe-header-badge {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 12px;
+  background: rgba(110, 107, 255, 0.2);
+  color: #c7d2fe;
+  border: 1px solid rgba(110, 107, 255, 0.4);
+}
+
+.pipe-header-subtitle {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.pipe-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Nav Tabs inside Modal */
+.pipe-nav-tabs {
+  display: flex;
+  background: #121319;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.pipe-nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.pipe-nav-tab:hover {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.pipe-nav-tab.active {
+  background: #232532;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.pipe-nav-tab .tab-badge {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #60a5fa;
+  display: inline-block;
+  animation: pulse-ring 1.8s infinite;
+}
+
+.pipe-close-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 18px;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.pipe-close-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+/* Main Body Panels */
+.pipe-body {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+  background: #14151b;
+  display: flex;
+  flex-direction: column;
+}
+
+.pipe-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+  overflow-y: auto;
+}
+
+.pipe-panel.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Step Progression & Timeline Component (Runner + Stepper)
+   ========================================================================== */
+
+.pipe-stepper-wrap {
+  background: #191b24;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 14px 20px;
+  flex-shrink: 0;
+}
+
+.pipe-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+}
+
+.pipe-step-node {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 2;
+  cursor: default;
+}
+
+/* Numbered Node Badge */
+.pipe-step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #21232d;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Node info labels */
+.pipe-step-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.pipe-step-node-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
+.pipe-step-node-model {
+  font-size: 11px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pipe-step-node-model .model-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Active Pulsating State */
+.pipe-step-node.active .pipe-step-num {
+  background: #2563eb;
+  border-color: #60a5fa;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(59, 130, 246, 0.6);
+  animation: pulse-ring 2s infinite cubic-bezier(0.24, 0, 0.38, 1);
+}
+
+.pipe-step-node.active .pipe-step-node-title {
+  color: #60a5fa;
+}
+
+/* Completed Checkmark State */
+.pipe-step-node.completed .pipe-step-num {
+  background: #059669;
+  border-color: #10b981;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+}
+
+.pipe-step-node.completed .pipe-step-node-title {
+  color: #10b981;
+}
+
+/* Paused State */
+.pipe-step-node.paused .pipe-step-num {
+  background: #d97706;
+  border-color: #f59e0b;
+  color: #ffffff;
+}
+
+/* Error State */
+.pipe-step-node.error .pipe-step-num {
+  background: #dc2626;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+/* Connecting Line Between Nodes */
+.pipe-connector-line {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 12px;
+  position: relative;
+  z-index: 1;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.pipe-connector-line-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #10b981, #3b82f6);
+  transition: width 0.4s ease;
+}
+
+/* Pulsating Animation Keyframes */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(96, 165, 250, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(96, 165, 250, 0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(110, 107, 255, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(96, 165, 250, 0.8));
+  }
+}
+
+/* ==========================================================================
+   Builder Panel Styles
+   ========================================================================== */
+
+.pipe-builder-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pipe-builder-preset-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pipe-label-sm {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #64748b;
+  letter-spacing: 0.04em;
+}
+
+.pipe-preset-select {
+  background: #1e202b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+}
+
+.pipe-preset-select:focus {
+  border-color: #6e6bff;
+}
+
+/* Global Problem / Topic Input Card */
+.pipe-global-input-card {
+  background: #1b1c25;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.pipe-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.pipe-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pipe-card-hint {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.pipe-global-textarea {
+  width: 100%;
+  background: #13141b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 10px 12px;
+  resize: vertical;
+  min-height: 64px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.pipe-global-textarea:focus {
+  border-color: #6e6bff;
+  box-shadow: 0 0 0 1px rgba(110, 107, 255, 0.3);
+}
+
+/* Step Cards Section */
+.pipe-steps-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.pipe-step-card {
+  background: #191b24;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 14px 16px;
+  position: relative;
+  transition: all 0.18s ease;
+  user-select: text;
+}
+
+.pipe-step-card:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.pipe-step-card.dragging {
+  opacity: 0.4;
+  border-style: dashed;
+  border-color: #6e6bff;
+}
+
+.pipe-step-card.drag-over {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35);
+  background: #1d2130;
+}
+
+/* Step Card Header Row */
+.pipe-step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 10px;
+}
+
+.pipe-step-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.pipe-drag-handle {
+  cursor: grab;
+  color: #64748b;
+  font-size: 14px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+
+.pipe-drag-handle:hover {
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.pipe-step-index-badge {
+  background: #252836;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a5b4fc;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  letter-spacing: 0.02em;
+}
+
+.pipe-step-name-input {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #f1f5f9;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  outline: none;
+  width: 200px;
+  transition: all 0.15s ease;
+}
+
+.pipe-step-name-input:focus,
+.pipe-step-name-input:hover {
+  background: #14151b;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.pipe-step-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Tab Select Dropdown inside Step */
+.pipe-tab-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pipe-tab-select {
+  background: #14151b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+  max-width: 220px;
+}
+
+.pipe-tab-select:focus {
+  border-color: #60a5fa;
+}
+
+.pipe-step-btn-icon {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: all 0.12s ease;
+}
+
+.pipe-step-btn-icon:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.pipe-step-btn-icon.danger:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+/* Step Prompt Textarea & Placeholders */
+.pipe-prompt-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pipe-prompt-textarea {
+  width: 100%;
+  background: #13141b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 10px 12px;
+  resize: vertical;
+  min-height: 85px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.pipe-prompt-textarea:focus {
+  border-color: #6e6bff;
+  box-shadow: 0 0 0 1px rgba(110, 107, 255, 0.3);
+}
+
+/* Quick Insertion Tag Pills */
+.pipe-placeholder-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.pipe-tag-label {
+  font-size: 11px;
+  color: #64748b;
+  margin-right: 2px;
+}
+
+.pipe-tag-pill {
+  background: rgba(110, 107, 255, 0.12);
+  border: 1px solid rgba(110, 107, 255, 0.28);
+  color: #c7d2fe;
+  font-size: 11px;
+  font-family: monospace;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.pipe-tag-pill:hover {
+  background: rgba(110, 107, 255, 0.25);
+  border-color: #818cf8;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Step Settings Sub-Row */
+.pipe-step-subrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.pipe-step-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.pipe-step-timeout-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pipe-step-timeout-input {
+  background: #14151b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  border-radius: 4px;
+  width: 46px;
+  padding: 2px 4px;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* Add Step Button */
+.pipe-add-step-btn {
+  background: #1d1f2b;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  color: #cbd5e1;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+  width: 100%;
+}
+
+.pipe-add-step-btn:hover {
+  background: #252837;
+  border-color: #6e6bff;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Live Runner Panel Styles
+   ========================================================================== */
+
+.pipe-runner-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: #191a24;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+}
+
+.pipe-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+}
+
+.pipe-status-chip.running {
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: #93c5fd;
+}
+
+.pipe-status-chip.completed {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+}
+
+.pipe-status-chip.paused {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fcd34d;
+}
+
+.pipe-status-chip.error {
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+
+.pipe-timer-text {
+  font-size: 12px;
+  color: #94a3b8;
+  font-family: monospace;
+}
+
+/* Overall Progress Bar */
+.pipe-progress-wrap {
+  margin-bottom: 20px;
+}
+
+.pipe-progress-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.pipe-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #6e6bff, #60a5fa);
+  border-radius: 4px;
+  transition: width 0.35s ease;
+}
+
+.pipe-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+/* Active Step Execution Card */
+.pipe-runner-active-card {
+  background: #1a1c27;
+  border: 1px solid rgba(110, 107, 255, 0.25);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.pipe-runner-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.pipe-active-model-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #232635;
+  color: #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.pipe-live-action-hint {
+  font-size: 12px;
+  color: #93c5fd;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Live Terminal / Response Preview Box */
+.pipe-live-preview-box {
+  background: #111218;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-top: 12px;
+  max-height: 280px;
+  overflow-y: auto;
+  font-family: ui-monospace, 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #e2e8f0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  position: relative;
+}
+
+.pipe-live-preview-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.pipe-live-preview-box::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+.pipe-preview-placeholder {
+  color: #64748b;
+  font-style: italic;
+}
+
+/* Runner Controls Toolbar */
+.pipe-runner-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pipe-runner-controls-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pipe-runner-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Results Hub Panel Styles
+   ========================================================================== */
+
+.pipe-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  background: #191b24;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+.pipe-results-summary-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pipe-results-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.pipe-results-meta {
+  font-size: 12px;
+  color: #94a3b8;
+  display: flex;
+  gap: 12px;
+}
+
+/* Timeline Step Result Card */
+.pipe-result-step-card {
+  background: #191a24;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.pipe-result-step-card:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.pipe-result-step-card.final-synthesis {
+  border-color: rgba(110, 107, 255, 0.35);
+  box-shadow: 0 0 20px rgba(110, 107, 255, 0.12);
+}
+
+.pipe-result-step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #1d1f2b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pipe-result-step-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pipe-result-step-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.pipe-result-step-content {
+  padding: 16px 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #e2e8f0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.pipe-result-step-content pre {
+  background: #121319;
+  padding: 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pipe-prompt-accordion {
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.pipe-prompt-accordion-toggle {
+  background: #161720;
+  padding: 8px 12px;
+  font-size: 11.5px;
+  color: #94a3b8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.pipe-prompt-accordion-body {
+  background: #121319;
+  padding: 10px 14px;
+  font-family: monospace;
+  font-size: 11px;
+  color: #cbd5e1;
+  white-space: pre-wrap;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+/* ==========================================================================
+   Presets Panel Styles
+   ========================================================================== */
+
+.pipe-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.pipe-preset-card {
+  background: #191b24;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  position: relative;
+}
+
+.pipe-preset-card:hover {
+  background: #20222f;
+  border-color: rgba(110, 107, 255, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.pipe-preset-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.pipe-preset-icon {
+  font-size: 22px;
+}
+
+.pipe-preset-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.pipe-preset-desc {
+  font-size: 12px;
+  color: #94a3b8;
+  line-height: 1.45;
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.pipe-preset-flow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: #cbd5e1;
+  background: #13141b;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pipe-preset-flow-step {
+  font-weight: 600;
+}
+
+.pipe-preset-arrow {
+  color: #64748b;
+}
+
+/* ==========================================================================
+   Footer Controls
+   ========================================================================== */
+
+.pipe-footer {
+  padding: 14px 20px;
+  background: #181922;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.pipe-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.pipe-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Common Buttons */
+.pipe-btn-primary {
+  background: linear-gradient(135deg, #6e6bff 0%, #4f46e5 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  padding: 8px 18px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 10px rgba(110, 107, 255, 0.35);
+}
+
+.pipe-btn-primary:hover {
+  background: linear-gradient(135deg, #7c79ff 0%, #5b54f6 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(110, 107, 255, 0.5);
+}
+
+.pipe-btn-primary:active {
+  transform: translateY(0);
+}
+
+.pipe-btn-secondary {
+  background: #232532;
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.pipe-btn-secondary:hover {
+  background: #2b2e3e;
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.pipe-btn-danger {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 7px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.pipe-btn-danger:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: #ef4444;
+  color: #ffffff;
+}

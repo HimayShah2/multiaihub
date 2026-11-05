@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "ติดตามการใช้งานและขีดจำกัด Gemini AI แบบเรียลไทม์ แสดงโควต้า 5 ชั่วโมงและ 7 วัน พร้อมแถบความคืบหน้าและนับถอยหลังการรีเซ็ต"
+  },
+  "actionTitle": {
+    "message": "เปิด Gemini"
+  }
+}

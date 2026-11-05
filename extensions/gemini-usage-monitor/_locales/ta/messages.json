@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Gemini AI பயன்பாடு மற்றும் வரம்புகளை நிகழ்நேரத்தில் கண்காணிக்கவும். 5 மணி நேர மற்றும் 7 நாள் ஒதுக்கீட்டை முன்னேற்றப் பட்டிகள் மற்றும் மீட்டமைப்பு கவுண்ட்டவுனுடன் காட்டுகிறது."
+  },
+  "actionTitle": {
+    "message": "Gemini திறக்கவும்"
+  }
+}

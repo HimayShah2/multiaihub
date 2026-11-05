@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Проследявайте употребата и лимитите на Gemini AI в реално време. Показва 5-часовата и 7-дневната квота с ленти за напредък и обратно броене до нулиране."
+  },
+  "actionTitle": {
+    "message": "Отвори Gemini"
+  }
+}

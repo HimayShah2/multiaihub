@@ -1,0 +1,197 @@
+/* tracker-styles.css - the tracker's own sidebar/stat-line UI. Modals, controls, tooltips and
+   notification cards come from common/ui (claude-ext-common). */
+
+.ut-container {
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 8px;
+}
+
+.ut-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+/* All buttons get the same treatment */
+.ut-button {
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	padding: 6px 12px;
+	transition: all 300ms cubic-bezier(0.165, 0.85, 0.45, 1);
+}
+
+.ut-button:active {
+	transform: scale(0.95);
+}
+
+.ut-button-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 32px;
+	width: 32px;
+	border-radius: 6px;
+	padding: 0;
+}
+
+/* Progress bars always the same */
+.ut-progress {
+	position: relative;
+	width: 100%;
+	user-select: none;
+}
+
+.ut-progress-track {
+	height: 6px;
+	border-radius: 3px;
+	overflow: hidden;
+	width: 100%;
+}
+
+.ut-progress-bar {
+	width: 0%;
+	height: 100%;
+	transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.ut-link {
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+/* Spacing utilities */
+.ut-mb-1 {
+	margin-bottom: 4px;
+}
+
+.ut-mb-2 {
+	margin-bottom: 8px;
+}
+
+/* Flex utilities */
+.ut-flex-1 {
+	flex: 1;
+}
+
+/* Composer stat line: the session bar gets a fixed share of the line so it never
+   resizes when the right-hand text (messages left / reset time / PEAK) changes width. */
+.ut-statline-left {
+	flex: 0 1 35%;
+}
+
+.ut-statline-pct {
+	display: inline-block;
+	min-width: 30px;
+}
+
+/* Optical centering: flex centers the 6px track on the text's line box, but the
+   digits' visual center sits a touch above it, so the bar reads high. Nudge down.
+   .ut-progress is already position: relative (for the weekly marker). */
+.ut-statline-left .ut-progress {
+	top: 1px;
+}
+
+#ut-stat-right {
+	flex: 0 0 auto;
+}
+
+#ut-stat-right > * {
+	white-space: nowrap;
+}
+
+.ut-justify-between {
+	justify-content: space-between;
+}
+
+/* Selection */
+.ut-select-none {
+	user-select: none;
+}
+
+.ut-weekly-marker {
+    position: absolute;
+    bottom: 0;
+    height: 6px;
+    width: 3px;
+    background: var(--marker-color);
+    z-index: 2;
+    pointer-events: auto;
+    cursor: default;
+}
+
+.ut-weekly-marker::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 5.5px solid transparent;
+    border-right: 5.5px solid transparent;
+    border-top: 8px solid var(--marker-color);
+}
+
+/* Sidebar section collapse toggle - matches the site's own "Pinned"/"Recents" headers:
+   the chevron only fades in while the section is hovered, points right when collapsed
+   and rotates down when expanded, and stays visible while collapsed. */
+.ut-usage-toggle {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	background: none;
+	border: none;
+	cursor: pointer;
+	text-align: left;
+	padding: 0 0.5rem 0.5rem 0.5rem;
+	margin-top: 0.25rem;
+}
+
+.ut-usage-toggle:hover h3 {
+	color: hsl(var(--text-300));
+}
+
+.ut-collapse-chevron {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	opacity: 0;
+	transform: rotate(90deg);
+	transition: opacity 150ms, transform 150ms;
+}
+
+.ut-usage-sidebar:hover .ut-collapse-chevron,
+.ut-usage-toggle:focus-visible .ut-collapse-chevron,
+.ut-usage-sidebar.ut-collapsed .ut-collapse-chevron {
+	opacity: 1;
+}
+
+.ut-usage-sidebar.ut-collapsed .ut-collapse-chevron {
+	transform: none;
+}
+
+/* Stand-in for the limit bars when claude.ai reports no limits (free plan). */
+.ut-usage-notice {
+    font-size: 0.75rem;
+    color: var(--text-400);
+    line-height: 1.4;
+    padding: 2px 0 6px 0;
+}
+
+.ut-usage-notice-caveat {
+    margin-top: 4px;
+    opacity: 0.7;
+}
+
+.ut-desktop-footer {
+    font-size: 0.75rem;
+    color: var(--text-400);
+    border-top: 1px solid var(--border-400);
+    text-align: center;
+}
+
+.ut-desktop-footer.ut-sidebar-footer {
+    text-align: left;
+    /*padding: 0 0.5rem 0.5rem 0.5rem;*/
+}

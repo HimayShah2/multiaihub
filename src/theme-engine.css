@@ -1,0 +1,1048 @@
+/* ==========================================================================
+   MultiAI Hub — Theme Engine & Workspace Customization Stylesheet
+   Executive Dark Themes, Accent System, UI Density & Zen Focus Mode
+   ========================================================================== */
+
+/* ---------- CSS Custom Properties & Base Variables ---------- */
+:root {
+  /* Default: Obsidian Dark */
+  --bg-app: #14151a;
+  --bg: var(--bg-app);
+  --panel: #181920;
+  --panel-raised: #22242f;
+  --panel-hover: #23262f;
+  --border: #2a2c38;
+  --border-subtle: #22242e;
+  --border-focus: rgba(96, 165, 250, 0.5);
+  --text: #e8e8ed;
+  --text-muted: #8a8d98;
+  --text-dim: #5a5d68;
+  --accent: #60a5fa;
+  --accent-dim: rgba(96, 165, 250, 0.2);
+  --accent-glow: rgba(96, 165, 250, 0.35);
+
+  --font-scale: 1;
+  --sidebar-default-width: 240px;
+  --sidebar-zen-width: 48px;
+  --zen-transition-duration: 0.24s;
+  --zen-timing: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Theme Preset 1: Obsidian Dark (Default) ---------- */
+body.theme-obsidian,
+:root[data-theme="obsidian"] {
+  --bg-app: #14151a;
+  --bg: #14151a;
+  --panel: #181920;
+  --panel-raised: #22242f;
+  --panel-hover: #23262f;
+  --border: #2a2c38;
+  --border-subtle: #22242e;
+  --border-focus: rgba(96, 165, 250, 0.5);
+  --text: #e8e8ed;
+  --text-muted: #8a8d98;
+  --text-dim: #5a5d68;
+  --accent: #60a5fa;
+  --accent-dim: rgba(96, 165, 250, 0.2);
+  --accent-glow: rgba(96, 165, 250, 0.35);
+}
+
+/* ---------- Theme Preset 2: OLED Pitch Black ---------- */
+/* Pure #000000 canvas with high-contrast borders and zero backlight bleed */
+body.theme-oled,
+:root[data-theme="oled"] {
+  --bg-app: #000000;
+  --bg: #000000;
+  --panel: #050505;
+  --panel-raised: #111111;
+  --panel-hover: #181818;
+  --border: #262626;
+  --border-subtle: #191919;
+  --border-focus: rgba(56, 189, 248, 0.7);
+  --text: #ffffff;
+  --text-muted: #a1a1aa;
+  --text-dim: #71717a;
+  --accent: #38bdf8;
+  --accent-dim: rgba(56, 189, 248, 0.22);
+  --accent-glow: rgba(56, 189, 248, 0.45);
+}
+
+body.theme-oled #app,
+body.theme-oled #stage,
+body.theme-oled #stage-body,
+body.theme-oled #webview-host {
+  background-color: #000000 !important;
+}
+
+body.theme-oled #sidebar,
+body.theme-oled #stage-top.stage-top-ribbon {
+  background-color: #050505 !important;
+  border-color: #262626 !important;
+}
+
+/* ---------- Theme Preset 3: Tokyo Midnight Indigo ---------- */
+/* Dark violet-indigo backdrop and electric purple-indigo accents */
+body.theme-tokyo,
+:root[data-theme="tokyo"] {
+  --bg-app: #10101a;
+  --bg: #10101a;
+  --panel: #161626;
+  --panel-raised: #1f1f36;
+  --panel-hover: #262642;
+  --border: #2c2b48;
+  --border-subtle: #212038;
+  --border-focus: rgba(129, 140, 248, 0.6);
+  --text: #ede9fe;
+  --text-muted: #9490b8;
+  --text-dim: #6b678f;
+  --accent: #818cf8;
+  --accent-dim: rgba(129, 140, 248, 0.22);
+  --accent-glow: rgba(129, 140, 248, 0.4);
+}
+
+body.theme-tokyo #app,
+body.theme-tokyo #stage,
+body.theme-tokyo #stage-body,
+body.theme-tokyo #webview-host {
+  background-color: #10101a !important;
+}
+
+body.theme-tokyo #sidebar,
+body.theme-tokyo #stage-top.stage-top-ribbon {
+  background-color: #161626 !important;
+  border-color: #2c2b48 !important;
+}
+
+/* ---------- Theme Preset 4: Cyberpunk Emerald ---------- */
+/* Sleek terminal dark with matrix green accent */
+body.theme-cyber,
+:root[data-theme="cyber"] {
+  --bg-app: #0d1310;
+  --bg: #0d1310;
+  --panel: #111a15;
+  --panel-raised: #18261e;
+  --panel-hover: #1f3026;
+  --border: #1f3328;
+  --border-subtle: #17271e;
+  --border-focus: rgba(52, 211, 153, 0.6);
+  --text: #e6f4ea;
+  --text-muted: #7da58b;
+  --text-dim: #547560;
+  --accent: #34d399;
+  --accent-dim: rgba(52, 211, 153, 0.22);
+  --accent-glow: rgba(52, 211, 153, 0.4);
+}
+
+body.theme-cyber #app,
+body.theme-cyber #stage,
+body.theme-cyber #stage-body,
+body.theme-cyber #webview-host {
+  background-color: #0d1310 !important;
+}
+
+body.theme-cyber #sidebar,
+body.theme-cyber #stage-top.stage-top-ribbon {
+  background-color: #111a15 !important;
+  border-color: #1f3328 !important;
+}
+
+/* ---------- Theme Preset 5: Nordic Slate ---------- */
+/* Elegant Scandinavian charcoal and ice-blue */
+body.theme-nord,
+:root[data-theme="nord"] {
+  --bg-app: #181c24;
+  --bg: #181c24;
+  --panel: #222834;
+  --panel-raised: #2c3444;
+  --panel-hover: #343e52;
+  --border: #364154;
+  --border-subtle: #293241;
+  --border-focus: rgba(56, 189, 248, 0.6);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --accent: #38bdf8;
+  --accent-dim: rgba(56, 189, 248, 0.22);
+  --accent-glow: rgba(56, 189, 248, 0.4);
+}
+
+body.theme-nord #app,
+body.theme-nord #stage,
+body.theme-nord #stage-body,
+body.theme-nord #webview-host {
+  background-color: #181c24 !important;
+}
+
+body.theme-nord #sidebar,
+body.theme-nord #stage-top.stage-top-ribbon {
+  background-color: #222834 !important;
+  border-color: #364154 !important;
+}
+
+/* ---------- Accent Color Overrides ---------- */
+body.accent-blue {
+  --accent: #60a5fa !important;
+  --accent-dim: rgba(96, 165, 250, 0.2) !important;
+  --accent-glow: rgba(96, 165, 250, 0.4) !important;
+}
+
+body.accent-purple {
+  --accent: #a855f7 !important;
+  --accent-dim: rgba(168, 85, 247, 0.2) !important;
+  --accent-glow: rgba(168, 85, 247, 0.4) !important;
+}
+
+body.accent-emerald {
+  --accent: #34d399 !important;
+  --accent-dim: rgba(52, 211, 153, 0.2) !important;
+  --accent-glow: rgba(52, 211, 153, 0.4) !important;
+}
+
+body.accent-rose {
+  --accent: #f43f5e !important;
+  --accent-dim: rgba(244, 63, 94, 0.2) !important;
+  --accent-glow: rgba(244, 63, 94, 0.4) !important;
+}
+
+body.accent-amber {
+  --accent: #f59e0b !important;
+  --accent-dim: rgba(245, 158, 11, 0.2) !important;
+  --accent-glow: rgba(245, 158, 11, 0.4) !important;
+}
+
+body.accent-cyan {
+  --accent: #06b6d4 !important;
+  --accent-dim: rgba(6, 182, 212, 0.2) !important;
+  --accent-glow: rgba(6, 182, 212, 0.4) !important;
+}
+
+/* ---------- Smooth CSS Transitions on Theme Switching ---------- */
+body.theme-transitioning,
+body.theme-transitioning * {
+  transition: background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.18s ease,
+              box-shadow 0.22s ease !important;
+}
+
+/* Ensure common components honor dynamic theme variables */
+.ribbon-dropdown-menu,
+.usage-monitor-modal,
+.capsule-drawer,
+#modal,
+#text-prompt-modal,
+#forward-modal {
+  background-color: var(--panel) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+/* ---------- UI Density & Scaling System ---------- */
+
+/* 1. Compact Density (Dense list for 15+ tabs) */
+body.density-compact .session-item {
+  padding: 5px 8px !important;
+  gap: 7px !important;
+}
+body.density-compact .session-label {
+  font-size: 11.5px !important;
+}
+body.density-compact .session-meta {
+  font-size: 9px !important;
+}
+body.density-compact #sidebar {
+  padding: 8px 6px !important;
+}
+body.density-compact #brand {
+  padding: 4px 6px 10px 6px !important;
+}
+body.density-compact #stage-top.stage-top-ribbon {
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  padding: 0 10px !important;
+}
+body.density-compact .ribbon-btn {
+  height: 24px !important;
+  font-size: 10.5px !important;
+  padding: 0 7px !important;
+}
+body.density-compact .ribbon-btn-icon {
+  width: 24px !important;
+  height: 24px !important;
+  font-size: 10.5px !important;
+}
+body.density-compact .active-session-chip {
+  height: 24px !important;
+  font-size: 11px !important;
+  padding: 2px 7px !important;
+}
+
+/* 2. Comfortable Density (Standard default) */
+body.density-comfortable .session-item {
+  padding: 9px 10px;
+  gap: 10px;
+}
+body.density-comfortable #stage-top.stage-top-ribbon {
+  height: 40px;
+}
+
+/* 3. Spacious Density (Generous padding & breathing room) */
+body.density-spacious .session-item {
+  padding: 13px 14px !important;
+  gap: 12px !important;
+}
+body.density-spacious .session-label {
+  font-size: 14px !important;
+}
+body.density-spacious .session-meta {
+  font-size: 11px !important;
+}
+body.density-spacious #sidebar {
+  padding: 18px 14px !important;
+}
+body.density-spacious #brand {
+  padding: 8px 8px 20px 8px !important;
+}
+body.density-spacious #stage-top.stage-top-ribbon {
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
+  padding: 0 18px !important;
+}
+body.density-spacious .ribbon-btn {
+  height: 30px !important;
+  font-size: 12px !important;
+  padding: 0 12px !important;
+}
+body.density-spacious .ribbon-btn-icon {
+  width: 30px !important;
+  height: 30px !important;
+  font-size: 12.5px !important;
+}
+body.density-spacious .active-session-chip {
+  height: 30px !important;
+  font-size: 12.5px !important;
+  padding: 4px 11px !important;
+}
+
+/* ---------- Zen / Focus Mode (Collapsible Sidebar Engine) ---------- */
+
+#sidebar {
+  transition: width var(--zen-transition-duration) var(--zen-timing),
+              min-width var(--zen-transition-duration) var(--zen-timing),
+              max-width var(--zen-transition-duration) var(--zen-timing),
+              padding var(--zen-transition-duration) ease,
+              background-color 0.22s ease,
+              border-color 0.22s ease;
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+/* Sidebar collapsed state */
+#sidebar.zen-mode-collapsed,
+body.zen-mode #sidebar {
+  width: var(--sidebar-zen-width) !important;
+  min-width: var(--sidebar-zen-width) !important;
+  max-width: var(--sidebar-zen-width) !important;
+  padding: 10px 4px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+/* Brand header in Zen mode */
+#sidebar.zen-mode-collapsed #brand,
+body.zen-mode #sidebar #brand {
+  padding: 4px 0 12px 0 !important;
+  justify-content: center !important;
+  width: 100% !important;
+}
+
+#sidebar.zen-mode-collapsed #brand-name,
+body.zen-mode #sidebar #brand-name {
+  display: none !important;
+}
+
+#sidebar.zen-mode-collapsed #brand-mark,
+body.zen-mode #sidebar #brand-mark {
+  font-size: 16px !important;
+  color: var(--accent) !important;
+  margin: 0 !important;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+
+#sidebar.zen-mode-collapsed #brand-mark:hover,
+body.zen-mode #sidebar #brand-mark:hover {
+  transform: scale(1.2);
+}
+
+/* Hide non-essential controls in Zen collapsed bar */
+#sidebar.zen-mode-collapsed #global-search-wrap,
+body.zen-mode #sidebar #global-search-wrap,
+#sidebar.zen-mode-collapsed #group-filter,
+body.zen-mode #sidebar #group-filter,
+#sidebar.zen-mode-collapsed #sidebar-footer,
+body.zen-mode #sidebar #sidebar-footer {
+  display: none !important;
+}
+
+/* Session List in Zen mode */
+#sidebar.zen-mode-collapsed #session-list,
+body.zen-mode #sidebar #session-list {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow-x: hidden !important;
+}
+
+/* Session Items collapsed to 38px touch/click targets */
+#sidebar.zen-mode-collapsed .session-item,
+body.zen-mode #sidebar .session-item {
+  width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  justify-content: center !important;
+  align-items: center !important;
+  border-left: 2px solid transparent !important;
+  border-radius: 8px !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+#sidebar.zen-mode-collapsed .session-item:hover,
+body.zen-mode #sidebar .session-item:hover {
+  background: var(--panel-raised) !important;
+}
+
+#sidebar.zen-mode-collapsed .session-item.active,
+body.zen-mode #sidebar .session-item.active {
+  background: var(--panel-raised) !important;
+  border-left: 2px solid var(--accent) !important;
+  box-shadow: 0 0 12px var(--accent-dim) !important;
+}
+
+/* Hide textual details inside collapsed session item */
+#sidebar.zen-mode-collapsed .session-text,
+body.zen-mode #sidebar .session-text,
+#sidebar.zen-mode-collapsed .session-group-chip,
+body.zen-mode #sidebar .session-group-chip,
+#sidebar.zen-mode-collapsed .session-icons,
+body.zen-mode #sidebar .session-icons {
+  display: none !important;
+}
+
+/* Center session dot prominently with model color */
+#sidebar.zen-mode-collapsed .session-dot,
+body.zen-mode #sidebar .session-dot {
+  width: 13px !important;
+  height: 13px !important;
+  border-radius: 50% !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease;
+}
+
+#sidebar.zen-mode-collapsed .session-item.active .session-dot,
+body.zen-mode #sidebar .session-item.active .session-dot {
+  transform: scale(1.18);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* Tooltip on hover in collapsed Zen Mode */
+#sidebar.zen-mode-collapsed .session-item::after,
+body.zen-mode #sidebar .session-item::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: calc(100% + 9px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  background: var(--panel-raised);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 10000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+}
+
+#sidebar.zen-mode-collapsed .session-item:hover::after,
+body.zen-mode #sidebar .session-item:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Hover-Reveal Edge Mode (Completely hides sidebar until hovered) */
+body.zen-hover-edge #sidebar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 10px !important;
+  min-width: 10px !important;
+  max-width: 10px !important;
+  background: rgba(0, 0, 0, 0.2) !important;
+  border-right: 2px solid var(--accent-dim) !important;
+  overflow: hidden !important;
+  opacity: 0.3;
+  z-index: 200;
+  cursor: pointer;
+  transition: width 0.22s var(--zen-timing), opacity 0.2s ease, background 0.2s ease;
+}
+
+body.zen-hover-edge #sidebar:hover {
+  width: 240px !important;
+  min-width: 240px !important;
+  max-width: 240px !important;
+  background: var(--panel) !important;
+  border-right: 1px solid var(--border) !important;
+  opacity: 1 !important;
+  padding: 14px 10px !important;
+  box-shadow: 12px 0 36px rgba(0, 0, 0, 0.6);
+}
+
+body.zen-hover-edge #sidebar:hover #brand-name,
+body.zen-hover-edge #sidebar:hover #global-search-wrap,
+body.zen-hover-edge #sidebar:hover #group-filter,
+body.zen-hover-edge #sidebar:hover #sidebar-footer,
+body.zen-hover-edge #sidebar:hover .session-text {
+  display: flex !important;
+}
+
+/* Ribbon Zen Mode Button States */
+#zen-mode-btn.zen-active {
+  background: var(--accent-dim) !important;
+  border-color: var(--accent) !important;
+  color: var(--text) !important;
+  box-shadow: 0 0 12px var(--accent-glow) !important;
+}
+
+#zen-mode-btn .zen-btn-indicator {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 4px;
+}
+
+/* Floating Zen Exit Badge (Minimalist floating pill for instant exit) */
+.zen-exit-pill {
+  position: fixed;
+  bottom: 16px;
+  right: 18px;
+  background: rgba(18, 20, 28, 0.88);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-muted);
+  font-size: 11px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease, color 0.15s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+body.zen-mode .zen-exit-pill {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.zen-exit-pill:hover {
+  background: var(--panel-raised);
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.zen-exit-pill .pill-key {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--text);
+}
+
+/* ==========================================================================
+   Theme Settings Modal (#theme-settings-modal)
+   ========================================================================== */
+
+.theme-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 6, 9, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10005;
+  opacity: 1;
+  transition: opacity 0.2s var(--zen-timing);
+  padding: 20px;
+}
+
+.theme-modal-backdrop.hidden {
+  display: none !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.theme-settings-modal {
+  width: 95vw;
+  max-width: 680px;
+  max-height: 88vh;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: themeModalScaleIn 0.22s var(--zen-timing);
+}
+
+@keyframes themeModalScaleIn {
+  from {
+    transform: scale(0.96) translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Modal Header */
+.theme-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.theme-modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-modal-icon {
+  font-size: 20px;
+}
+
+.theme-modal-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+
+.theme-modal-subtitle {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin: 2px 0 0 0;
+}
+
+.theme-modal-close-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.12s ease;
+}
+
+.theme-modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Modal Body */
+.theme-modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.theme-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.theme-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.theme-section-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.theme-section-hint {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+/* Theme Presets Grid */
+.theme-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.theme-preset-card {
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.theme-preset-card:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.theme-preset-card.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 8px 20px var(--accent-dim);
+}
+
+.preset-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.preset-card-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.preset-card-badge {
+  font-size: 9px;
+  font-weight: 500;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+}
+
+.theme-preset-card.active .preset-card-badge {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.preset-card-subtitle {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.preset-color-bars {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.preset-color-segment {
+  flex: 1;
+  height: 100%;
+}
+
+/* Accent Color Swatches */
+.accent-swatches-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.accent-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.accent-swatch:hover {
+  transform: scale(1.15);
+}
+
+.accent-swatch.active {
+  border-color: #ffffff;
+  transform: scale(1.1);
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.accent-swatch.active::after {
+  content: '✓';
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.accent-custom-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 8px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+}
+
+.accent-custom-input {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.accent-custom-label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* UI Density Segmented Control */
+.density-segmented-control {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.density-option-btn {
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.12s ease;
+}
+
+.density-option-btn:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.density-option-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.density-opt-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.density-opt-desc {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+/* Font Scaling Slider */
+.font-scale-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.font-scale-slider {
+  flex: 1;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.font-scale-value {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  min-width: 44px;
+  text-align: right;
+}
+
+.font-scale-reset-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.font-scale-reset-btn:hover {
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Zen Mode Preferences Box */
+.zen-prefs-box {
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.zen-prefs-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.zen-prefs-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.zen-prefs-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.zen-toggle-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zen-action-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  white-space: nowrap;
+}
+
+.zen-action-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--accent);
+}
+
+/* Modal Actions Footer */
+.theme-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.theme-footer-btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.theme-footer-btn-secondary:hover {
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.theme-footer-btn-primary {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: #0b0f19;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 6px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.theme-footer-btn-primary:hover {
+  filter: brightness(1.1);
+}

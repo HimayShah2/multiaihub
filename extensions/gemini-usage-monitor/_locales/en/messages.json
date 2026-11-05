@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Track Gemini AI rate limits and quota in real time. Display 5-hour & 7-day usage with progress bars and reset countdown."
+  },
+  "actionTitle": {
+    "message": "Open Gemini"
+  }
+}

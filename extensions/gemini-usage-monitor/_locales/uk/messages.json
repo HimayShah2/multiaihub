@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Відстежуйте використання та ліміти Gemini AI у реальному часі. Показує 5-годинну та 7-денну квоту з індикаторами прогресу та зворотним відліком до скидання."
+  },
+  "actionTitle": {
+    "message": "Відкрити Gemini"
+  }
+}

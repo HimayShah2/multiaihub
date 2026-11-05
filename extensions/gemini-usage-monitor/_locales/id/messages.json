@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Pantau penggunaan dan batas Gemini AI secara real-time. Tampilkan kuota 5 jam dan 7 hari dengan bilah kemajuan dan hitungan mundur reset."
+  },
+  "actionTitle": {
+    "message": "Buka Gemini"
+  }
+}

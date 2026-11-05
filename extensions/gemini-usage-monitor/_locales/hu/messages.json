@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Kövesd nyomon a Gemini AI használatát és limitjeit valós időben. Megjeleníti az 5 órás és 7 napos kvótát folyamatjelzőkkel és visszaszámlálással."
+  },
+  "actionTitle": {
+    "message": "Gemini megnyitása"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Gemini AI kullanımını ve limitlerini gerçek zamanlı takip edin. 5 saatlik ve 7 günlük kotayı ilerleme çubukları ve sıfırlama geri sayımıyla görüntüleyin."
+  },
+  "actionTitle": {
+    "message": "Gemini'yi Aç"
+  }
+}

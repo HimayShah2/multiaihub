@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "עקוב אחר השימוש והמגבלות של Gemini AI בזמן אמת. מציג מכסה של 5 שעות ו-7 ימים עם פסי התקדמות וספירה לאחור לאיפוס."
+  },
+  "actionTitle": {
+    "message": "פתח את Gemini"
+  }
+}

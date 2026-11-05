@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "Gemini Usage Monitor"
+  },
+  "extensionDescription": {
+    "message": "Śledź użycie i limity Gemini AI w czasie rzeczywistym. Pokazuje 5-godzinny i 7-dniowy przydział z paskami postępu i odliczaniem do resetu."
+  },
+  "actionTitle": {
+    "message": "Otwórz Gemini"
+  }
+}
