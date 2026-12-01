@@ -45,8 +45,8 @@
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/HimayShah2/multiai-hub.git
-cd multiai-hub
+git clone https://github.com/HimayShah2/multiaihub.git
+cd multiaihub
 
 # 2. Install dependencies
 npm install
