@@ -45,7 +45,7 @@
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/multiai-hub.git
+git clone https://github.com/HimayShah2/multiai-hub.git
 cd multiai-hub
 
 # 2. Install dependencies
@@ -55,7 +55,9 @@ npm install
 npm start
 ```
 
-Or on Windows, simply double-click `launch.bat`.
+Or launch directly:
+- **Windows**: Double-click `launch.bat`
+- **Linux / macOS**: Run `./launch.sh` (make executable first with `chmod +x launch.sh`)
 
 ---
 

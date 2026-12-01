@@ -146,9 +146,15 @@ function createWindow() {
 
 function createTray() {
   if (tray) return;
-  const icon = nativeImage.createFromPath(TRAY_ICON_PATH);
-  tray = new Tray(icon.isEmpty() ? icon : icon.resize({ width: 16, height: 16 }));
-  tray.setToolTip('MultiAI Hub');
+  try {
+    const icon = nativeImage.createFromPath(TRAY_ICON_PATH);
+    tray = new Tray(icon.isEmpty() ? icon : icon.resize({ width: 16, height: 16 }));
+    tray.setToolTip('MultiAI Hub');
+  } catch (err) {
+    console.warn('[Tray] Unavailable in this desktop environment:', err.message);
+    tray = null;
+    return;
+  }
 
   const menu = Menu.buildFromTemplate([
     {
@@ -190,8 +196,18 @@ function createTray() {
   });
 }
 
-// Chrome 131 matches Electron 33 / Chromium 131 — keeps UA credible and recent
-const CHROME_USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.205 Safari/537.36';
+// Chrome 131 matches Electron 31-33 / Chromium 131 — keeps UA credible and platform-accurate
+const PLATFORM_UA_TOKEN = process.platform === 'linux'
+  ? 'X11; Linux x86_64'
+  : process.platform === 'darwin'
+    ? 'Macintosh; Intel Mac OS X 10_15_7'
+    : 'Windows NT 10.0; Win64; x64';
+const CH_UA_PLATFORM = process.platform === 'linux'
+  ? '"Linux"'
+  : process.platform === 'darwin'
+    ? '"macOS"'
+    : '"Windows"';
+const CHROME_USER_AGENT = `Mozilla/5.0 (${PLATFORM_UA_TOKEN}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.205 Safari/537.36`;
 const WEBVIEW_PRELOAD_PATH = path.join(__dirname, 'webview-preload.js');
 
 // Global User-Agent mask matching exact underlying Chromium engine version
@@ -213,7 +229,7 @@ function configureSession(ses) {
     headers['User-Agent'] = CHROME_USER_AGENT;
     headers['Sec-CH-UA'] = '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"';
     headers['Sec-CH-UA-Mobile'] = '?0';
-    headers['Sec-CH-UA-Platform'] = '"Windows"';
+    headers['Sec-CH-UA-Platform'] = CH_UA_PLATFORM;
 
     callback({ requestHeaders: headers });
   });
@@ -534,6 +550,36 @@ ipcMain.handle('tracker:get-claude-script', async () => {
 });
 
 function getChromePath() {
+  if (process.platform === 'linux') {
+    const linuxCandidates = [
+      '/usr/bin/google-chrome',
+      '/usr/bin/google-chrome-stable',
+      '/usr/bin/chromium',
+      '/usr/bin/chromium-browser',
+      '/snap/bin/chromium',
+      '/var/lib/flatpak/exports/bin/com.google.Chrome',
+      '/usr/bin/brave-browser',
+      '/usr/bin/microsoft-edge'
+    ];
+    for (const p of linuxCandidates) {
+      if (fs.existsSync(p)) return p;
+    }
+    return null;
+  }
+
+  if (process.platform === 'darwin') {
+    const macCandidates = [
+      '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+      '/Applications/Chromium.app/Contents/MacOS/Chromium',
+      '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
+      '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge'
+    ];
+    for (const p of macCandidates) {
+      if (fs.existsSync(p)) return p;
+    }
+    return null;
+  }
+
   const candidates = [
     'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
     'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
@@ -656,7 +702,11 @@ async function connectGoogleViaChrome(sessionOrPartitionId, targetUrl = 'https:/
       }
       try {
         if (chromeProc.pid) {
-          cp.exec(`taskkill /pid ${chromeProc.pid} /t /f`, () => {});
+          if (process.platform === 'win32') {
+            cp.exec(`taskkill /pid ${chromeProc.pid} /t /f`, () => {});
+          } else {
+            chromeProc.kill('SIGTERM');
+          }
         } else {
           chromeProc.kill();
         }

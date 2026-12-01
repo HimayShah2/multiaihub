@@ -18,7 +18,12 @@
         enumerable: true
       });
 
-      // 2. Supply genuine navigator.userAgentData (Chrome 131 on Windows)
+      // 2. Supply genuine navigator.userAgentData (Chrome 131 matching host platform)
+      const uaPlatform = navigator.userAgent.includes('Linux')
+        ? 'Linux'
+        : navigator.userAgent.includes('Mac')
+          ? 'macOS'
+          : 'Windows';
       if (!navigator.userAgentData) {
         const mockUaData = {
           brands: [
@@ -27,7 +32,7 @@
             { brand: 'Not_A Brand', version: '24' }
           ],
           mobile: false,
-          platform: 'Windows',
+          platform: uaPlatform,
           getHighEntropyValues: async (hints) => ({
             architecture: 'x86',
             bitness: '64',
@@ -38,8 +43,8 @@
             ],
             mobile: false,
             model: '',
-            platform: 'Windows',
-            platformVersion: '15.0.0',
+            platform: uaPlatform,
+            platformVersion: uaPlatform === 'Windows' ? '15.0.0' : '6.0.0',
             uaFullVersion: '131.0.6778.205'
           })
         };
