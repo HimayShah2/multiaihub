@@ -1,0 +1,86 @@
+[
+ {
+  "id": "curated-refactor",
+  "title": "Refactor & Clean Code",
+  "category": "Coding",
+  "description": "Focus on modularity, readability, DRY principles, and performance optimizations.",
+  "template": "Review and refactor the following code with an emphasis on production-grade quality:\n\n1. **Modularity & Architecture**: Decompose overly complex functions into single-responsibility, cohesive units.\n2. **Readability & Standards**: Apply idiomatic naming conventions, remove dead code/redundancies, and clarify complex logic.\n3. **Performance & Resources**: Identify algorithmic bottlenecks, minimize unnecessary memory allocations, and optimize asynchronous operations.\n4. **Error Handling & Robustness**: Ensure resilient error boundaries, graceful fallbacks, and boundary condition safety.\n5. **Types & Contracts**: Enforce strict type definitions, input validation, and clear interface signatures.\n\n### Target Code:\n```{{LANGUAGE}}\n{{CODE}}\n```\n\nProvide the refactored code followed by a concise summary of key structural improvements and trade-offs."
+ },
+ {
+  "id": "curated-security-audit",
+  "title": "Security Audit & Vulnerability Scan",
+  "category": "Security",
+  "description": "Check OWASP Top 10, sanitization, injection, and authorization flaws.",
+  "template": "Perform a thorough, rigorous application security review of the following component/codebase against industry standards (OWASP Top 10, CWE, SANS):\n\n1. **Injection & Sanitization**: Check for SQLi, NoSQLi, command injection, XSS, SSRF, and unsanitized template inputs.\n2. **Authentication & Authorization**: Verify broken object-level authorization (BOLA/IDOR), session integrity, token leakage, and privilege escalation vectors.\n3. **Data Protection & Cryptography**: Identify insecure storage, hardcoded credentials/secrets, weak hashing algorithms, and sensitive data exposure.\n4. **Dependency & Configuration Risks**: Check for dangerous APIs, prototype pollution, improper CORS policies, and unhandled exception leaks.\n\n### Code / Component Under Review:\n```{{LANGUAGE}}\n{{CODE}}\n```\n\n### Required Output:\n- **Threat Matrix**: Ranked vulnerability table (Critical, High, Medium, Low) with CWE identifiers and blast radius.\n- **Root Cause & Exploit Scenario**: How each issue could be triggered in production.\n- **Hardened Remediation**: Exact diffs or rewritten code demonstrating verified, secure patterns."
+ },
+ {
+  "id": "curated-architecture-review",
+  "title": "Architecture Review",
+  "category": "Coding",
+  "description": "Review state management, data flow, edge cases, and scalability.",
+  "template": "Please conduct an executive architectural review of the following module/system design:\n\n### Context & System Specification:\n{{SYSTEM_SPECIFICATION}}\n\n### Evaluation Dimensions:\n1. **State Management & Data Flow**: Is state single-source-of-truth, unidirectional, and predictable? Are there hidden mutation side effects or cyclic dependencies?\n2. **Scalability & Concurrency**: How does this architecture behave under 10x–100x load spikes, distributed nodes, or concurrent race conditions?\n3. **Failure Isolation & Resilience**: Identify Single Points of Failure (SPOF), cascading failure hazards, retry loops, and partition tolerance.\n4. **Extensibility & Maintainability**: Evaluate coupling vs. cohesion, interface abstraction boundaries, and migration friction for future requirements.\n5. **Edge Cases & Failure Modes**: Highlight latent race conditions, cold-start latency, memory leaks, or stale cache states.\n\nProvide:\n- **Architecture Health Scorecard**: Strengths, weaknesses, and risk factors.\n- **Actionable Optimization Roadmap**: Tactical immediate fixes vs. strategic architectural evolution."
+ },
+ {
+  "id": "curated-unit-tests",
+  "title": "Generate Unit Tests",
+  "category": "Coding",
+  "description": "Comprehensive test cases including positive, negative, and boundary conditions.",
+  "template": "Write a comprehensive, rock-solid test suite for the following code using {{TEST_FRAMEWORK}} (e.g. Jest / Vitest / PyTest / Go Test):\n\n### Target Implementation:\n```{{LANGUAGE}}\n{{CODE}}\n```\n\n### Testing Requirements:\n1. **Happy Path (Positive Tests)**: Validate expected outputs and side effects under typical input conditions.\n2. **Edge Cases & Boundary Conditions**: Test null, undefined, empty collections, zero values, extreme thresholds, and unicode/special character inputs.\n3. **Negative & Error Paths**: Verify all thrown exceptions, rejected promises, invalid argument types, and error-state transitions.\n4. **Mocking & Isolation**: Properly mock external I/O, network calls, filesystem operations, and database dependencies.\n5. **Coverage & Assertions**: Write self-documenting test descriptions (`describe` / `it` blocks) with deterministic assertions.\n\nProvide clean, runnable test code ready to paste directly into the test suite."
+ },
+ {
+  "id": "curated-bug-diagnostic",
+  "title": "Bug Diagnostic & Fix",
+  "category": "Coding",
+  "description": "Step-by-step root cause analysis, error trace reproduction, and verified patch.",
+  "template": "I am encountering a defect in my code. Please perform a rigorous diagnostic breakdown and provide a verified patch:\n\n### 1. Error Message / Stack Trace:\n```\n{{ERROR_TRACE}}\n```\n\n### 2. Observed vs. Expected Behavior:\n- **Observed**: {{OBSERVED_BEHAVIOR}}\n- **Expected**: {{EXPECTED_BEHAVIOR}}\n\n### 3. Relevant Code / Context:\n```{{LANGUAGE}}\n{{CODE}}\n```\n\n### Required Analysis:\n1. **Root Cause Analysis (RCA)**: Explain why and where the failure originates at the runtime/memory/logic level.\n2. **Reproduction Mechanism**: The exact minimal condition or input sequence that triggers the defect.\n3. **Verified Patch**: Provide the corrected code with clear before/after diffs.\n4. **Regression Guard**: Suggest a unit test or defensive validation rule to prevent recurrence."
+ },
+ {
+  "id": "curated-executive-summary",
+  "title": "Executive Summary (TL;DR)",
+  "category": "Writing",
+  "description": "Crisp bullet points with key takeaways, metrics, and next steps.",
+  "template": "Synthesize the following document, transcript, or technical proposal into a high-impact Executive Summary suitable for engineering leadership and stakeholders:\n\n### Source Material:\n{{SOURCE_TEXT}}\n\n### Format Structure:\n1. **Strategic Context & Core Objective**: 1-2 sentences framing the business and technical purpose.\n2. **Executive Takeaways (TL;DR)**: 3-5 crisp, high-signal bullet points capturing core discoveries or decisions.\n3. **Key Metrics & Quantitative Impact**: Hard numbers, benchmarks, timeline milestones, or budget/resource implications.\n4. **Risks, Blockers & Trade-offs**: Critical friction points requiring decision-maker attention.\n5. **Immediate Next Actions**: Specific owners and actionable deliverables for the next sprint or phase."
+ },
+ {
+  "id": "curated-eli5",
+  "title": "Explain Like I'm 5",
+  "category": "Writing",
+  "description": "Simple analogies breaking down complex technical concepts.",
+  "template": "Explain the following complex concept or technology as if you were explaining it to a curious 10-year-old or non-technical stakeholder:\n\n### Concept to Explain:\n{{TOPIC}}\n\n### Guidelines:\n1. **Core Analogy**: Anchor the explanation around a familiar, real-world metaphor (e.g. a library, traffic light, kitchen recipe, post office).\n2. **Jargon-Free Clarity**: Eliminate buzzwords and technical acronyms; translate technical terms into intuitive sensory language.\n3. **Why It Matters**: Clearly explain what problem it solves in everyday life or practical terms.\n4. **Step-by-Step Flow**: Show how it works from start to finish using the chosen analogy.\n5. **One-Sentence Punchline**: End with a memorable takeaway that captures the essence of the concept."
+ },
+ {
+  "id": "curated-devils-advocate",
+  "title": "Critical Counter-Argument / Devil's Advocate",
+  "category": "Writing",
+  "description": "Challenge assumptions, test hypotheses, and find blind spots.",
+  "template": "Serve as a world-class Devil's Advocate and Red-Team Critic. Stress-test the following proposal, thesis, or technical decision:\n\n### Proposal / Thesis Under Review:\n{{PROPOSAL_OR_DECISION}}\n\n### Critical Inquiries:\n1. **Challenging Foundational Assumptions**: Which implicit premises are taken for granted but may be unproven, fragile, or outdated?\n2. **Unintended Consequences & Secondary Effects**: What downstream second-order problems or systemic frictions could emerge after rollout?\n3. **Hidden Edge Cases & Worst-Case Scenarios**: How does this plan fail under extreme adverse conditions, economic headwinds, or malicious misuse?\n4. **Opportunity Cost & Alternative Options**: What superior alternatives or simpler approaches are being ignored or dismissed prematurely?\n5. **Constructive Counter-Synthesis**: How can the original proposal be fortified or pivoted to mitigate these vulnerabilities?"
+ },
+ {
+  "id": "curated-chain-of-thought",
+  "title": "Step-by-Step Chain of Thought",
+  "category": "System",
+  "description": "Enforce structured reasoning before final conclusions.",
+  "template": "Adopt a rigorous, systematic Step-by-Step Chain-of-Thought (CoT) methodology to solve the following problem:\n\n### Problem Statement:\n{{PROBLEM_STATEMENT}}\n\n### Reasoning Protocol:\n1. **Problem Decomposition**: Break the problem down into fundamental constituent sub-problems, explicit constraints, and boundary assumptions.\n2. **Exploration of Solution Paths**: Hypothesize at least two distinct approaches, outlining the pros, cons, complexity, and prerequisites of each.\n3. **Step-by-Step Execution**: Show all intermediate deduction steps, calculation checkpoints, logic transitions, and sanity checks sequentially.\n4. **Verification & Edge-Case Audit**: Re-validate the intermediate derivations against edge cases, corner cases, and potential false assumptions.\n5. **Final Synthesized Conclusion**: Present the definitive, verified answer or deliverable cleanly."
+ },
+ {
+  "id": "curated-multi-perspective",
+  "title": "Multi-Perspective Analysis",
+  "category": "System",
+  "description": "Analyze problem through Engineer, Product Manager, and Security Auditor lenses.",
+  "template": "Analyze the following technical initiative or product proposal through three distinct expert lenses:\n\n### Topic / Decision:\n{{TOPIC_OR_FEATURE}}\n\n### Perspectives:\n1. 🛠️ **Principal Software Engineer**:\n   - Focus: Architecture feasibility, technical debt, computational complexity, testability, and developer velocity.\n2. 🎯 **Lead Product Manager**:\n   - Focus: User value proposition, adoption friction, ROI, time-to-market, and measurable business outcomes.\n3. 🛡️ **Senior Security & Compliance Auditor**:\n   - Focus: Attack surface expansion, data privacy, threat modeling, regulatory compliance, and abuse vectors.\n\n### Balanced Synthesis:\n- **Key Tensions & Conflicts**: Where do these three roles fundamentally disagree?\n- **Optimal Compromise**: A pragmatic consensus recommendation maximizing user impact while maintaining architectural integrity and robust security posture."
+ },
+ {
+  "id": "curated-api-contract",
+  "title": "API Contract & Schema Designer",
+  "category": "Coding",
+  "description": "Design clean, RESTful API endpoints with request/response schemas and error handling.",
+  "template": "Design a robust, modern REST / JSON API contract for the following feature:\n\n### Feature Requirements:\n{{FEATURE_REQUIREMENTS}}\n\n### Specifications to Include:\n1. **Endpoint URIs & HTTP Methods**: Resource-oriented paths following RESTful conventions.\n2. **Request Headers & Payloads**: JSON schema with data types, required fields, and validation constraints.\n3. **Response Payloads**: Comprehensive 200/201 Success payloads and deterministic 4xx/5xx Error schemas (RFC 7807 Problem Details).\n4. **Idempotency & Pagination**: Include cursor/offset pagination models and idempotency keys where relevant.\n5. **Security & Rate Limiting**: Required authorization scopes and rate limit headers."
+ },
+ {
+  "id": "curated-prompt-optimizer",
+  "title": "Prompt Improver & Meta-Optimizer",
+  "category": "System",
+  "description": "Transform vague user requests into high-clarity, context-rich agent prompts.",
+  "template": "You are an expert Prompt Engineer. Your objective is to optimize and upgrade the following raw prompt into an exceptionally high-performing, deterministic prompt:\n\n### Raw Prompt:\n{{RAW_PROMPT}}\n\n### Optimization Protocol:\n1. **Role & Stance**: Define an authoritative persona with relevant domain expertise.\n2. **Context & Objective**: Eliminate ambiguities and explicitly define what success looks like.\n3. **Execution Instructions**: Provide ordered, step-by-step reasoning constraints.\n4. **Output Specifications**: Mandate precise structure, formatting constraints, tone, and examples.\n5. **Anti-Patterns & Negative Constraints**: Explicitly state what the model must NOT do.\n\nOutput the improved prompt in a clean code block ready for production use."
+ }
+]
